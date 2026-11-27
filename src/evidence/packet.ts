@@ -16,40 +16,12 @@ import {
   resolve,
   sep,
 } from "node:path";
-import { z } from "zod";
-import { loadCollection, sha256Schema } from "./collection.ts";
+import { loadCollection } from "./collection.ts";
 import { compareMetric } from "./compare.ts";
 import { COLLECTION_LIMIT } from "./local-files.ts";
-import { labRunSchema, metricKeySchema } from "./schema.ts";
+import { metricKeySchema } from "./schema.ts";
 
-const normalizedCollectionSchema = z.strictObject({
-  run: labRunSchema,
-  collectionSha256: sha256Schema,
-  provenance: z.literal("caller_declared_hash_bound"),
-  reports: z
-    .array(
-      z.strictObject({
-        sourceId: z.string().min(1).max(200),
-        sha256: sha256Schema,
-        unavailable: z.partialRecord(
-          metricKeySchema,
-          z.enum(["absent", "error", "notApplicable", "manual"]),
-        ),
-      }),
-    )
-    .max(100),
-});
-export const labPacketSchema = z.strictObject({
-  schemaVersion: z.literal(1),
-  kind: z.literal("releaseproof-lab"),
-  adapterVersion: z.literal(1),
-  evidence: z.strictObject({
-    axe: z.literal("unsupported"),
-    screenshots: z.literal("unsupported"),
-  }),
-  baseline: normalizedCollectionSchema,
-  candidate: normalizedCollectionSchema,
-});
+import { labPacketSchema } from "./packet-schema.ts";
 
 function contains(root: string, path: string) {
   const rel = relative(root, path);
@@ -148,3 +120,5 @@ export async function buildLabPacket(
     ),
   };
 }
+
+export { labPacketSchema } from "./packet-schema.ts";

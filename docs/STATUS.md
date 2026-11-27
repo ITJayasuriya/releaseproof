@@ -1,6 +1,6 @@
 # Status
 
-25 November 2026 — daily lab-contract goal implemented; alpha and v1 unfinished.
+26 November 2026 — daily lab packet CLI goal integrated through PR #15. Alpha and v1 unfinished.
 
 ## Delivered
 
@@ -133,3 +133,43 @@ and retain their prior blockers. Issues #4–#9 remain open; this is partial M1 
 Next: static summary/raw sample viewer and strict packet import/hash verification,
 then axe and screenshot workflows. Full remaining v1 scope above still applies.
 No npm publication or deployment; public setup page has not been replaced.
+
+## Current handoff — 26 November
+
+Today's retained target of three implementation commits is complete: `67775bf`
+(bounded reader), `cac7b4d` (collection binding), `0a58b20` (lab packet CLI,
+fixtures and docs). [PR #15](https://github.com/ITJayasuriya/releaseproof/pull/15)
+merged normally as `e9e259fc4ac16cb38c9fc56a105fae776a0787de` after rechecking
+its exact reviewed head `0a58b206985a9d3172ebf1dc76922d89a155e7a2`.
+Required quality [run 45860621099](https://github.com/ITJayasuriya/releaseproof/actions/runs/45860621099)
+passed install, check, 67 domain/integration tests, build and all three Linux
+browser setup smoke tests (Chromium, Firefox, WebKit). Earlier local Chromium/
+WebKit setup+axe: 2 passed; local Firefox remains unrun. Browser smoke is not
+packet-viewer coverage. Fetched main equals the merge SHA and its full tree equals
+the tested head. No source changed after CI, so tests were not repeated.
+
+Ponytail/Thermo-Nuclear recovery review re-read the changed implementation and
+regressions: focused bounded reader/collection/packet/CLI modules, no dependency
+or workflow changes, and no new blocking structural findings. Earlier review
+resolved payload exposure and duplicate-hash sample inflation. No independent
+review approval claimed. Held PRs #3/#12 remain outside this integration.
+
+No deployment or npm publication. The earlier live desktop inspection found the
+unchanged public setup marker. This recovery only integrated completed work;
+no new product work, daily target reroll or padding commit. Final checkpoint and
+merge evidence remain local for the next meaningful implementation commit.
+
+Next: static summary/raw sample viewer and strict hash/relational validation on
+packet import, followed by axe and screenshot evidence. Issues #4–#9 remain open;
+M1/alpha and full v1 are incomplete. Remaining v1 scope and missing human feedback
+are documented above; no credential blocker for the next unit. Deadline remains
+5 January 2027.
+
+## 27 November — verified viewer boundary
+
+Browser-safe packet/collection contracts now share the CLI validators without
+Node imports. The verifier checks content hashes, reconstructs samples and
+unavailable reasons from raw Lighthouse evidence, and rejects forged normalized
+values or missing assets. Bounded JSON rejects excessive nesting and bad UTF-8.
+76 tests pass; check passed. No dependency changes or deployment. Next: bounded
+local selection, then summary and raw sample UI. Daily target retained: five.

@@ -1,38 +1,25 @@
 {
   "schema_version": 1,
-  "local_date": "2026-11-26",
+  "local_date": "2026-11-27",
   "state": "in_progress",
-  "planned_daily_goal": "Bounded local collection loader with report hash and provenance binding; atomic normalized packet output",
-  "commit_target": 3,
-  "completed_unit_ids": [
-    "bounded-local-reader",
-    "collection-binding",
-    "lab-packet-cli"
-  ],
-  "actual_commit_shas": ["67775bf", "cac7b4d"],
-  "branch": "build/collection-packets",
+  "planned_daily_goal": "Verified lab packet import and static summary/raw sample viewer",
+  "commit_target": 5,
+  "completed_unit_ids": ["verified-packet-contract"],
+  "actual_commit_shas": [],
+  "branch": "build/lab-viewer",
   "open_pr": null,
-  "last_tested_sha": "5582a2dd0ed3774816e08fd18d10a8192b1b9fc6",
+  "last_tested_sha": "0a58b206985a9d3172ebf1dc76922d89a155e7a2",
   "actual_test_results": [
     "npm run check passed",
     "67 tests passed including real Node CLI subprocess integration",
     "npm run build passed",
-    "Local Chromium/WebKit setup+axe: 2 passed (retried with sandbox port permission)"
+    "Local Chromium/WebKit setup+axe: 2 passed (retried with sandbox port permission)",
+    "Live Chromium screenshot inspected: unchanged development marker, no deployment",
+    "PR15 required quality run45860621099 SUCCESS: npm ci/check/67 tests/build and Chromium/Firefox/WebKit browser smoke passed",
+    "Post-merge: GitHub confirms PR15 MERGED as e9e259fc4ac16cb38c9fc56a105fae776a0787de; fetched main and verified exact tree equality with tested 0a58b206985a9d3172ebf1dc76922d89a155e7a2; no source changed, no redundant tests"
   ],
-  "next_action": "Commit reviewed lab packet CLI and documentation; push PR, require Linux quality CI before merge",
-  "dirty_files": [
-    "README.md",
-    "package.json",
-    "src/evidence/collection.ts",
-    "src/evidence/compare.ts",
-    "src/evidence/packet.ts",
-    "src/evidence/packet.test.ts",
-    "src/cli/main.ts",
-    "fixtures/collections",
-    "docs/COLLECTIONS.md",
-    "docs/STATUS.md",
-    "docs/RUN-STATE.json"
-  ],
+  "next_action": "Add bounded browser file selection and cancel support; then summary viewer",
+  "dirty_files": ["docs/STATUS.md", "docs/RUN-STATE.json"],
   "blocker": null,
-  "updated_at": "2026-11-26T16:37:38.324252+00:00"
+  "updated_at": "2026-11-27T01:47:27.007071+00:00"
 }
