@@ -4,22 +4,23 @@
   "state": "in_progress",
   "planned_daily_goal": "Verified lab packet import and static summary/raw sample viewer",
   "commit_target": 5,
-  "completed_unit_ids": ["verified-packet-contract", "bounded-file-import"],
-  "actual_commit_shas": ["d1f9d2e"],
+  "completed_unit_ids": [
+    "verified-packet-contract",
+    "bounded-file-import",
+    "lab-summary"
+  ],
+  "actual_commit_shas": ["d1f9d2e", "d2c28da"],
   "branch": "build/lab-viewer",
   "open_pr": null,
   "last_tested_sha": "0a58b206985a9d3172ebf1dc76922d89a155e7a2",
   "actual_test_results": [
     "npm run check passed",
-    "67 tests passed including real Node CLI subprocess integration",
-    "npm run build passed",
-    "Local Chromium/WebKit setup+axe: 2 passed (retried with sandbox port permission)",
-    "Live Chromium screenshot inspected: unchanged development marker, no deployment",
-    "PR15 required quality run45860621099 SUCCESS: npm ci/check/67 tests/build and Chromium/Firefox/WebKit browser smoke passed",
-    "Post-merge: GitHub confirms PR15 MERGED as e9e259fc4ac16cb38c9fc56a105fae776a0787de; fetched main and verified exact tree equality with tested 0a58b206985a9d3172ebf1dc76922d89a155e7a2; no source changed, no redundant tests"
+    "78 tests passed",
+    "npm run build passed (98.72 KiB gzip JS)",
+    "Chromium/WebKit: 4 CLI-to-browser journeys passed; desktop/mobile screenshots inspected; axe passed"
   ],
-  "next_action": "Wire summary UI and verify real CLI-to-browser journeys",
+  "next_action": "Add built-in synthetic sample, directory picking and mismatch browser regressions",
   "dirty_files": ["docs/STATUS.md", "docs/RUN-STATE.json"],
   "blocker": null,
-  "updated_at": "2026-11-27T01:49:16.222086+00:00"
+  "updated_at": "2026-11-27T01:50:33.682182+00:00"
 }

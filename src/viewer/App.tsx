@@ -1,0 +1,145 @@
+import { useRef, useState } from "react";
+import { importPacket } from "./import-packet.ts";
+import { Summary } from "./Summary.tsx";
+
+type Loaded = Awaited<ReturnType<typeof importPacket>>;
+export function App() {
+  const [loaded, setLoaded] = useState<Loaded | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const active = useRef<AbortController | null>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  async function open(files: File[]) {
+    active.current?.abort();
+    const controller = new AbortController();
+    active.current = controller;
+    setBusy(true);
+    setError("");
+    setLoaded(null);
+    try {
+      const result = await importPacket(files, controller.signal);
+      if (!controller.signal.aborted) {
+        setLoaded(result);
+        requestAnimationFrame(() => heading.current?.focus());
+      }
+    } catch {
+      if (!controller.signal.aborted)
+        setError(
+          "Packet rejected. Select packet.json and every JSON file in its assets folder. Version, size, hashes and normalized evidence must be valid.",
+        );
+    } finally {
+      if (active.current === controller) {
+        setBusy(false);
+        active.current = null;
+      }
+    }
+  }
+  return (
+    <>
+      <a className="skip" href="#content">
+        Skip to evidence
+      </a>
+      <header>
+        <a href="./" className="brand">
+          ReleaseProof
+        </a>
+        <span>Evidence desk · lab alpha</span>
+        <a href="https://github.com/ITJayasuriya/releaseproof">
+          Source and compatibility
+        </a>
+      </header>
+      <main id="content">
+        <div className="page-heading">
+          <p className="eyebrow">Local frontend regression review</p>
+          <h1 ref={heading} tabIndex={-1}>
+            {loaded ? "Review the evidence" : "Bring the evidence together"}
+          </h1>
+          <p>
+            Inspect baseline and candidate measurements with their provenance.
+            Every comparison keeps uncertainty visible.
+          </p>
+        </div>
+        <section className="import" aria-labelledby="import-heading">
+          <h2 id="import-heading">Open a lab packet</h2>
+          <p>
+            Select packet.json and its content-addressed JSON assets together.
+            Files stay in this browser session; nothing is uploaded or saved.
+          </p>
+          <label htmlFor="packet-files">Packet files (maximum 100 MiB)</label>
+          <input
+            id="packet-files"
+            type="file"
+            accept=".json,application/json"
+            multiple
+            disabled={busy}
+            onChange={(event) => {
+              const files = Array.from(event.currentTarget.files ?? []);
+              event.currentTarget.value = "";
+              if (files.length) void open(files);
+            }}
+          />
+          {busy && (
+            <button
+              onClick={() => {
+                active.current?.abort();
+                active.current = null;
+                setBusy(false);
+              }}
+            >
+              Cancel import
+            </button>
+          )}
+          {loaded && (
+            <button
+              onClick={() => {
+                setLoaded(null);
+                setError("");
+              }}
+            >
+              Clear packet
+            </button>
+          )}
+          <p role="status">
+            {busy
+              ? "Verifying raw evidence…"
+              : loaded
+                ? "Packet verified. Summary ready."
+                : "No packet loaded."}
+          </p>
+          {error && (
+            <p role="alert" className="error">
+              {error}
+            </p>
+          )}
+        </section>
+        {loaded ? (
+          <>
+            <p className="packet-id">
+              Packet SHA-256 <code>{loaded.packetId}</code>
+            </p>
+            <Summary packet={loaded.packet} />
+          </>
+        ) : (
+          <section>
+            <h2>Evidence before judgment</h2>
+            <p>
+              This alpha accepts ReleaseProof lab packets from the development
+              CLI. It supports Lighthouse 13.6.0 LCP, CLS and lab TBT.
+              Accessibility findings, screenshots and review annotations are
+              still being built.
+            </p>
+            <p>
+              Use the documented synthetic collections to create a packet.
+              Unsupported, incomplete and mismatched evidence never implies a
+              safe release.
+            </p>
+          </section>
+        )}
+      </main>
+      <footer>
+        ReleaseProof · Local review, explicit uncertainty · Development build{" "}
+        {import.meta.env.VITE_BUILD_SHA ?? "local"}
+      </footer>
+    </>
+  );
+}

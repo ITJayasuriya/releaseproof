@@ -177,3 +177,12 @@ local selection, then summary and raw sample UI. Daily target retained: five.
 Bounded loose-file selection now checks filenames, duplicate names, file count and
 aggregate bytes before reading. Cancellation and missing assets fail explicitly.
 Check and 78 tests passed before UI wiring. Next: summary UI/browser journeys.
+
+Summary UI now exposes baseline/candidate revisions, environment details, explicit
+comparison states, medians/ranges and accessible raw-sample tables. No imported
+HTML or external URLs execute. Check, 78 tests, build and four real CLI-to-browser
+Chromium/WebKit journeys passed after authorized localhost sandbox retry. Desktop
+Chromium and mobile WebKit screenshots inspected; axe passed, focus after import
+verified, offline loose-file import and clear/error recovery passed. Firefox local
+unrun; Linux CI required. Initial JS 98.72 KiB gzip. Next: built-in synthetic sample
+and directory selection, then mismatch regressions and operating documentation.
