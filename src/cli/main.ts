@@ -1,5 +1,7 @@
 import { parseArgs } from "node:util";
 import { buildLabPacket } from "../evidence/packet.ts";
+import { loadAxeCollection } from "../evidence/axe-collection.ts";
+import { compareAxe } from "../evidence/compare-axe.ts";
 
 try {
   const { values, positionals } = parseArgs({
@@ -12,20 +14,34 @@ try {
   });
   if (
     positionals.length !== 1 ||
-    positionals[0] !== "build" ||
+    !["build", "compare-axe"].includes(positionals[0]!) ||
     !values.baseline ||
     !values.candidate ||
-    !values.out
+    (positionals[0] === "build" ? !values.out : values.out !== undefined)
   ) {
     throw new Error(
-      "Usage: npm run cli -- build --baseline <dir> --candidate <dir> --out <new-dir>",
+      "Usage: npm run cli -- build --baseline <dir> --candidate <dir> --out <new-dir>; or compare-axe --baseline <dir> --candidate <dir>",
     );
   }
-  const result = await buildLabPacket(
-    values.baseline,
-    values.candidate,
-    values.out,
-  );
+  let result;
+  if (positionals[0] === "build") {
+    result = await buildLabPacket(
+      values.baseline,
+      values.candidate,
+      values.out!,
+    );
+  } else {
+    const baseline = await loadAxeCollection(values.baseline);
+    const candidate = await loadAxeCollection(values.candidate);
+    result = {
+      kind: "releaseproof-axe-comparison",
+      schemaVersion: 1,
+      provenance: "caller_declared_hash_bound",
+      baselineCollectionSha256: baseline.collectionSha256,
+      candidateCollectionSha256: candidate.collectionSha256,
+      comparison: compareAxe(baseline, candidate),
+    };
+  }
   process.stdout.write(JSON.stringify(result, null, 2) + "\n");
 } catch (error) {
   // Never log report payloads or Zod issue values from imported files.
@@ -42,5 +58,5 @@ try {
     cause = cause.cause;
   }
   process.stderr.write(`ReleaseProof: ${messages.join(": ")}\n`);
-  process.exitCode = 1;
+  process.exitCode = 2;
 }

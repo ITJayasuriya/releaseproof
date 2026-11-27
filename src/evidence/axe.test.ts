@@ -57,6 +57,11 @@ it("keeps incomplete nodes distinct from violations", () => {
   const report = { ...fixture, violations: [], incomplete: fixture.violations };
   expect(readAxe(encode(report)).observations[0]?.outcome).toBe("incomplete");
 });
+it("preserves explicitly unknown node impact even when the rule has an impact", () => {
+  const report = structuredClone(fixture);
+  report.violations[0].nodes[0].impact = null;
+  expect(readAxe(encode(report)).observations[0]?.impact).toBe(null);
+});
 it("rejects rule errors, missing targets, empty applicable rules and duplicate/conflicting observations", () => {
   const rule = fixture.violations[0];
   for (const report of [

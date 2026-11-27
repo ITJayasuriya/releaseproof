@@ -1,6 +1,7 @@
 # Status
 
-26 November 2026 — daily lab packet CLI goal integrated through PR #15. Alpha and v1 unfinished.
+28 November 2026 — viewer plus axe development workflow implemented locally.
+Publication remains blocked; alpha integration and v1 unfinished.
 
 ## Delivered
 
@@ -296,3 +297,43 @@ reuses the canonical limited reader; undeclared files are ignored, traversal and
 symlinks rejected. Eight filesystem integration tests passed, including changed
 bytes, missing files and malformed/unsupported metadata. No packet format was
 changed. Next: development CLI comparison and contributor collection recipe.
+
+## 28 November — tested local delivery, publication still blocked
+
+Five coherent local units: bounded axe adapter `1dcda3c`, conservative lifecycle
+comparison `5303831`, real-engine Playwright collector `d6cb5aa`, hash-bound
+filesystem loader `0c83cad`, and development CLI/guide (this commit).
+`npm run cli -- compare-axe --baseline <dir> --candidate <dir>` now produces
+hash-bound JSON observations without modifying inputs. Invalid CLI input uses
+exit 2, including existing lab build; affected subprocess regressions updated.
+See [AXE.md](AXE.md) for collection, interpretation, privacy and secret-free CI
+boundaries. This is not a combined axe packet/viewer or independent pilot.
+
+Full check passed, 109 unit/filesystem/subprocess tests passed, production build
+passed, and all 12 local Chromium/WebKit journeys passed. Actual axe-core 4.14.1
+was exercised on synthetic DOM states; no measured accessibility conformance
+claim. Final source/worktree was tested before this documentation commit; exact
+revision is recorded in RUN-STATE after committing. Linux CI/local Firefox remain
+unrun. Viewer JS remains 100.62 kB gzip; no UI changes or new dependencies.
+Ponytail/Thermo-Nuclear review resolved explicit-null impact fallback and repeated
+rule scans using one coverage map per side; focused modules remain 41–117 lines.
+No architectural blocker or fabricated independent approval. No unchanged-code
+refactoring. No weekly audit due yet (delivery day four).
+
+The browser connector could not start because system Chrome is absent; bundled
+Chromium successfully inspected/screenshot the public setup marker at
+https://isuru-releaseproof.pages.dev. No deployment, npm publication, remote push,
+new PR or merge. PR16 head3546700 still has failed CI45868212518; PR12 head7c5a0a3
+still action_required on45014582165. Neither is merge-ready.
+
+Automatic approval review's earlier push rejection remains binding: direct owner
+approval is needed to publish build/lab-viewer. No retry/bypass attempted. The
+viewer has awaited publication since Nov27; this is integration delay, not quota
+loss or an extra completed delivery day. Independent implementation continued;
+original Jan5 deadline unchanged. Do not reroll today's target5 on recovery.
+After approval: update PR body for accumulated viewer/axe scope, push, open PR,
+verify exact-head Linux quality including Firefox, merge normally and deploy the
+checked viewer. Combined axe packet/viewer support, screenshots/masks/diff,
+annotations/local persistence/exports, scenario navigation, safe CI/baseline
+lifecycle integration, independent sample/pilots, packed install/trusted publisher,
+performance/security/accessibility hardening and release gates remain unfinished.

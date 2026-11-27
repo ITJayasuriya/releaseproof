@@ -17,12 +17,14 @@ type Lifecycle =
 const identity = (node: AxeObservation) =>
   JSON.stringify([node.ruleId, node.target]);
 
-function unobservedReason(report: AxeEvidence, ruleId: string) {
-  const coverage = report.rules.filter((rule) => rule.ruleId === ruleId);
-  if (!coverage.length) return "rule_not_reported" as const;
-  if (coverage.some((rule) => rule.outcome === "incomplete"))
-    return "rule_incomplete" as const;
-  return null;
+function ruleCoverage(report: AxeEvidence) {
+  const coverage = new Map<string, "rule_incomplete" | null>();
+  for (const rule of report.rules) {
+    if (!coverage.has(rule.ruleId)) coverage.set(rule.ruleId, null);
+    if (rule.outcome === "incomplete")
+      coverage.set(rule.ruleId, "rule_incomplete");
+  }
+  return coverage;
 }
 
 export function compareAxe(baselineInput: Input, candidateInput: Input) {
@@ -57,6 +59,8 @@ export function compareAxe(baselineInput: Input, candidateInput: Input) {
     candidate.observations.map((node) => [identity(node), node]),
   );
   const keys = [...new Set([...left.keys(), ...right.keys()])].sort();
+  const baselineCoverage = ruleCoverage(baseline);
+  const candidateCoverage = ruleCoverage(candidate);
   const findings = keys.flatMap((key) => {
     const before = left.get(key) ?? null;
     const after = right.get(key) ?? null;
@@ -77,15 +81,17 @@ export function compareAxe(baselineInput: Input, candidateInput: Input) {
     ) {
       lifecycle = "persistent";
     } else {
-      const otherReport =
-        before?.outcome === "violations" ? candidate : baseline;
+      const otherCoverage =
+        before?.outcome === "violations" ? candidateCoverage : baselineCoverage;
       const node = before ?? after!;
       const counterpart = before?.outcome === "violations" ? after : before;
       // Exact passing-node evidence suffices; otherwise incomplete rule coverage prevents inference.
       reason =
         counterpart?.outcome === "passes"
           ? null
-          : unobservedReason(otherReport, node.ruleId);
+          : otherCoverage.has(node.ruleId)
+            ? otherCoverage.get(node.ruleId)!
+            : "rule_not_reported";
       lifecycle = reason
         ? "unknown"
         : before?.outcome === "violations"

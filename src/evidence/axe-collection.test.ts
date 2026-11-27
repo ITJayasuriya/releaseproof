@@ -1,10 +1,21 @@
 import { createHash } from "node:crypto";
-import { mkdtemp, readFile, writeFile, rm, symlink } from "node:fs/promises";
+import {
+  mkdtemp,
+  readFile,
+  writeFile,
+  rm,
+  symlink,
+  mkdir,
+} from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { beforeEach, afterEach, it, expect } from "vitest";
 import { loadAxeCollection } from "./axe-collection";
 import { compareAxe } from "./compare-axe";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
+const exec = promisify(execFile);
+const cli = new URL("../cli/main.ts", import.meta.url).pathname;
 
 let root: string;
 let manifest: Awaited<ReturnType<typeof setup>>;
@@ -60,6 +71,80 @@ it("loads only declared bytes and keeps raw provenance for revalidation and comp
   expect(result.status).toBe("observations");
   if (result.status === "observations")
     expect(result.findings[0]?.lifecycle).toBe("persistent");
+});
+it("compares hash-bound collections through the real CLI and withholds mismatched findings", async () => {
+  const run = () =>
+    exec(process.execPath, [
+      cli,
+      "compare-axe",
+      "--baseline",
+      root,
+      "--candidate",
+      root,
+    ]);
+  const { stdout, stderr } = await run();
+  expect(stderr).toBe("");
+  expect(JSON.parse(stdout)).toMatchObject({
+    kind: "releaseproof-axe-comparison",
+    schemaVersion: 1,
+    provenance: "caller_declared_hash_bound",
+    comparison: {
+      status: "observations",
+      findings: [{ lifecycle: "persistent" }],
+    },
+  });
+  const candidate = join(root, "candidate");
+  await mkdir(candidate);
+  await writeFile(
+    join(candidate, "report.json"),
+    await readFile(join(root, "report.json")),
+  );
+  await writeFile(
+    join(candidate, "axe-collection.json"),
+    JSON.stringify({
+      ...manifest,
+      context: { ...manifest.context, scopeFingerprint: "b".repeat(64) },
+    }),
+  );
+  const mismatch = JSON.parse(
+    (
+      await exec(process.execPath, [
+        cli,
+        "compare-axe",
+        "--baseline",
+        root,
+        "--candidate",
+        candidate,
+      ])
+    ).stdout,
+  );
+  expect(mismatch.comparison).toMatchObject({
+    status: "not_comparable",
+    reason: "scopeFingerprint",
+  });
+  expect(mismatch.comparison).not.toHaveProperty("findings");
+  await writeFile(join(root, "axe-collection.json"), '{"SECRET_PAYLOAD":oops}');
+  try {
+    await run();
+    throw new Error("Expected invalid collection");
+  } catch (error) {
+    expect(error).toMatchObject({ code: 2 });
+    expect(String((error as { stderr: string }).stderr)).not.toContain(
+      "SECRET_PAYLOAD",
+    );
+  }
+  await expect(
+    exec(process.execPath, [
+      cli,
+      "compare-axe",
+      "--baseline",
+      root,
+      "--candidate",
+      root,
+      "--out",
+      "unused",
+    ]),
+  ).rejects.toMatchObject({ code: 2 });
 });
 it("rejects tampered raw bytes, missing files and metadata/version disagreement", async () => {
   await writeFile(join(root, "report.json"), "{}");

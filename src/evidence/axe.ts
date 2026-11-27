@@ -83,7 +83,8 @@ export function readAxe(bytes: Uint8Array) {
             ruleId: rule.id,
             target: node.target,
             outcome,
-            impact: node.impact ?? rule.impact ?? null,
+            impact:
+              node.impact === undefined ? (rule.impact ?? null) : node.impact,
             description: rule.description,
             help: rule.help,
           });
