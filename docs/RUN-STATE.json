@@ -7,11 +7,13 @@
   "completed_unit_ids": [
     "axe-bounded-adapter",
     "axe-lifecycle-comparison",
-    "axe-playwright-collector"
+    "axe-playwright-collector",
+    "axe-hash-bound-loader"
   ],
   "actual_commit_shas": [
     "1dcda3c223b076bdb97bacbd0dfadddfadc860f7",
-    "530383122c26806a238635b358b758b13bbb08aa"
+    "530383122c26806a238635b358b758b13bbb08aa",
+    "d6cb5aa0b66902b91a1e453b0a9e8807ec6d456c"
   ],
   "branch": "build/lab-viewer",
   "open_pr": null,
@@ -20,12 +22,13 @@
     "12 adapter tests passed",
     "9 lifecycle comparison tests passed",
     "TypeScript noEmit passed",
-    "2 real axe collector Chromium/WebKit journeys passed"
+    "2 real axe collector Chromium/WebKit journeys passed",
+    "8 axe collection filesystem integration tests passed"
   ],
-  "next_action": "Commit real-engine collector regression; implement bounded hash-bound axe collection loading",
+  "next_action": "Commit bounded axe loader; expose development compare-axe CLI with subprocess regression and contributor instructions",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Auto-review rejected git push twice: saved automation authorization not accepted as direct user authorization for external publication, even after connector verified owner/repository/push permission. Approval requested; do not bypass.",
-  "updated_at": "2026-11-27T20:54:59.304131+00:00",
+  "updated_at": "2026-11-27T20:56:18.680084+00:00",
   "previous_day": {
     "local_date": "2026-11-27",
     "commit_target": 5,

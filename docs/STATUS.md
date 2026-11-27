@@ -289,3 +289,10 @@ Localhost initially hit sandbox EPERM; authorized browser retry passed. Local
 Firefox remains unrun. This exercises actual axe output, unlike the synthetic
 unit fixtures. Caller metadata is declared, not independently attested. Next:
 hash-bound filesystem collection loader and documented independent recipe.
+
+Bounded axe collection loader binds a strict version-1 manifest to raw report
+SHA-256, preserves raw bytes/manifest hashes and validates declared engine. It
+reuses the canonical limited reader; undeclared files are ignored, traversal and
+symlinks rejected. Eight filesystem integration tests passed, including changed
+bytes, missing files and malformed/unsupported metadata. No packet format was
+changed. Next: development CLI comparison and contributor collection recipe.
