@@ -7,9 +7,10 @@
   "completed_unit_ids": [
     "verified-packet-contract",
     "bounded-file-import",
-    "lab-summary"
+    "lab-summary",
+    "synthetic-sample-directory-import"
   ],
-  "actual_commit_shas": ["d1f9d2e", "d2c28da"],
+  "actual_commit_shas": ["d1f9d2e", "d2c28da", "7477bec"],
   "branch": "build/lab-viewer",
   "open_pr": null,
   "last_tested_sha": "0a58b206985a9d3172ebf1dc76922d89a155e7a2",
@@ -19,8 +20,8 @@
     "npm run build passed (98.72 KiB gzip JS)",
     "Chromium/WebKit: 4 CLI-to-browser journeys passed; desktop/mobile screenshots inspected; axe passed"
   ],
-  "next_action": "Add built-in synthetic sample, directory picking and mismatch browser regressions",
+  "next_action": "Add browser mismatch coverage and viewer operations guide; full review and CI",
   "dirty_files": ["docs/STATUS.md", "docs/RUN-STATE.json"],
   "blocker": null,
-  "updated_at": "2026-11-27T01:50:33.682182+00:00"
+  "updated_at": "2026-11-27T01:51:38.943001+00:00"
 }

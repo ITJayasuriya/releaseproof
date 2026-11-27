@@ -263,3 +263,7 @@ footer {
     padding: 16px;
   }
 }
+
+table {
+  min-width: 640px;
+}

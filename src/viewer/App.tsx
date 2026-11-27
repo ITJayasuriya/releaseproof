@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { importPacket } from "./import-packet.ts";
+import { syntheticFiles } from "./sample.ts";
 import { Summary } from "./Summary.tsx";
 
 type Loaded = Awaited<ReturnType<typeof importPacket>>;
@@ -9,7 +10,7 @@ export function App() {
   const [error, setError] = useState("");
   const active = useRef<AbortController | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
-  async function open(files: File[]) {
+  async function open(files: File[] | "sample") {
     active.current?.abort();
     const controller = new AbortController();
     active.current = controller;
@@ -17,7 +18,10 @@ export function App() {
     setError("");
     setLoaded(null);
     try {
-      const result = await importPacket(files, controller.signal);
+      const result = await importPacket(
+        files === "sample" ? await syntheticFiles() : files,
+        controller.signal,
+      );
       if (!controller.signal.aborted) {
         setLoaded(result);
         requestAnimationFrame(() => heading.current?.focus());
@@ -65,6 +69,27 @@ export function App() {
             Select packet.json and its content-addressed JSON assets together.
             Files stay in this browser session; nothing is uploaded or saved.
           </p>
+          <button disabled={busy} onClick={() => void open("sample")}>
+            Open synthetic sample
+          </button>
+          <p>
+            The bundled sample uses invented revisions and measurements for
+            demonstration.
+          </p>
+          <label htmlFor="packet-directory">Packet directory</label>
+          <input
+            id="packet-directory"
+            type="file"
+            {...{ webkitdirectory: "" }}
+            multiple
+            disabled={busy}
+            onChange={(event) => {
+              const files = Array.from(event.currentTarget.files ?? []);
+              event.currentTarget.value = "";
+              if (files.length) void open(files);
+            }}
+          />
+          <p>Or select loose files across the packet and assets folders.</p>
           <label htmlFor="packet-files">Packet files (maximum 100 MiB)</label>
           <input
             id="packet-files"

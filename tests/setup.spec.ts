@@ -65,37 +65,49 @@ test("real CLI packet imports, exposes raw evidence and clears without persisten
 });
 test("rejects malformed or tampered packets and recovers", async ({ page }) => {
   await page.goto("/");
-  await page
-    .getByLabel("Packet files")
-    .setInputFiles({
-      name: "packet.json",
-      mimeType: "application/json",
-      buffer: Buffer.from('{"secret":'),
-    });
+  await page.getByLabel("Packet files").setInputFiles({
+    name: "packet.json",
+    mimeType: "application/json",
+    buffer: Buffer.from('{"secret":'),
+  });
   await expect(page.getByRole("alert")).toContainText("Packet rejected");
   await expect(
     page.getByText("Lab metric comparison", { exact: true }),
   ).toHaveCount(0);
   const packet = JSON.parse(await readFile(files[0]!, "utf8"));
   packet.baseline.run.samples[0].metrics.lcp = 0;
-  await page
-    .getByLabel("Packet files")
-    .setInputFiles([
-      {
-        name: "packet.json",
+  await page.getByLabel("Packet files").setInputFiles([
+    {
+      name: "packet.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify(packet)),
+    },
+    ...(await Promise.all(
+      files.slice(1).map(async (path) => ({
+        name: path.split("/").at(-1)!,
         mimeType: "application/json",
-        buffer: Buffer.from(JSON.stringify(packet)),
-      },
-      ...files
-        .slice(1)
-        .map((path) => ({
-          name: path.split("/").at(-1)!,
-          mimeType: "application/json",
-          buffer: execFileSync("cat", [path]),
-        })),
-    ]);
+        buffer: await readFile(path),
+      })),
+    )),
+  ]);
   await expect(page.getByRole("alert")).toBeVisible();
   await page.getByLabel("Packet files").setInputFiles(files);
   await expect(page.getByRole("alert")).toHaveCount(0);
+  await expect(page.getByText("Packet verified. Summary ready.")).toBeVisible();
+});
+
+test("bundled sample and directory selection use verified imports", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open synthetic sample" }).click();
+  await expect(page.getByText("Packet verified. Summary ready.")).toBeVisible();
+  await expect(
+    page.getByText("Median delta: 250 ms", { exact: false }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Clear packet" }).click();
+  await page
+    .getByLabel("Packet directory", { exact: true })
+    .setInputFiles(resolve(root, "packet"));
   await expect(page.getByText("Packet verified. Summary ready.")).toBeVisible();
 });

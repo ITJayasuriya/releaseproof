@@ -186,3 +186,8 @@ Chromium and mobile WebKit screenshots inspected; axe passed, focus after import
 verified, offline loose-file import and clear/error recovery passed. Firefox local
 unrun; Linux CI required. Initial JS 98.72 KiB gzip. Next: built-in synthetic sample
 and directory selection, then mismatch regressions and operating documentation.
+
+Built-in synthetic packet and directory picker use the same verified import path
+as loose files. Sample assets load only on demand and preserve hash-bound bytes.
+Check/build pass; six local browser journeys pass. Sample data is explicitly
+labeled synthetic; no real measurements or pilot evidence claimed.
