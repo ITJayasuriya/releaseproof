@@ -1,27 +1,30 @@
 {
   "schema_version": 1,
   "local_date": "2026-11-27",
-  "state": "in_progress",
+  "state": "blocked_other",
   "planned_daily_goal": "Verified lab packet import and static summary/raw sample viewer",
   "commit_target": 5,
   "completed_unit_ids": [
     "verified-packet-contract",
     "bounded-file-import",
     "lab-summary",
-    "synthetic-sample-directory-import"
+    "synthetic-sample-directory-import",
+    "mismatch-regressions-viewer-guide"
   ],
-  "actual_commit_shas": ["d1f9d2e", "d2c28da", "7477bec"],
+  "actual_commit_shas": ["d1f9d2e", "d2c28da", "7477bec", "d6c54a9"],
   "branch": "build/lab-viewer",
   "open_pr": null,
-  "last_tested_sha": "0a58b206985a9d3172ebf1dc76922d89a155e7a2",
+  "last_tested_sha": null,
   "actual_test_results": [
     "npm run check passed",
-    "78 tests passed",
-    "npm run build passed (98.72 KiB gzip JS)",
-    "Chromium/WebKit: 4 CLI-to-browser journeys passed; desktop/mobile screenshots inspected; axe passed"
+    "78 unit/integration tests passed",
+    "npm run build passed; 100.62 kB gzip entry JS plus lazy synthetic assets",
+    "10 Chromium/WebKit browser journeys passed; axe/focus/offline/mobile tested",
+    "Desktop Chromium/mobile WebKit screenshots visually inspected",
+    "Thermo-Nuclear self-review: no structural blockers; shared Node-free contracts, focused verifier/import/UI modules; no new dependencies"
   ],
-  "next_action": "Add browser mismatch coverage and viewer operations guide; full review and CI",
-  "dirty_files": ["docs/STATUS.md", "docs/RUN-STATE.json"],
-  "blocker": null,
-  "updated_at": "2026-11-27T01:51:38.943001+00:00"
+  "next_action": "After direct user approval, push build/lab-viewer to verified origin and create PR from prepared /tmp/releaseproof-viewer-pr.md; inspect exact-head required Linux CI, merge normally and deploy with revision marker",
+  "dirty_files": [],
+  "blocker": "Auto-review rejected git push twice: saved automation authorization not accepted as direct user authorization for external publication, even after connector verified owner/repository/push permission. Approval requested; do not bypass.",
+  "updated_at": "2026-11-27T01:54:43.691817+00:00"
 }

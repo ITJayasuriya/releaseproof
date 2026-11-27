@@ -1,6 +1,13 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { mkdtemp, readdir, readFile, rm } from "node:fs/promises";
+import {
+  mkdtemp,
+  readdir,
+  readFile,
+  rm,
+  cp,
+  writeFile,
+} from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import { execFileSync } from "node:child_process";
@@ -39,7 +46,8 @@ test("real CLI packet imports, exposes raw evidence and clears without persisten
     page.getByRole("heading", { name: "Review the evidence", exact: true }),
   ).toBeFocused();
   await expect(page.getByText("Packet verified. Summary ready.")).toBeVisible();
-  await page.getByText("Inspect raw samples for LCP", { exact: true }).click();
+  await page.getByText("Inspect raw samples for LCP", { exact: true }).focus();
+  await page.keyboard.press("Enter");
   await expect(page.getByRole("table")).toBeVisible();
   await expect(page.getByRole("row")).toHaveCount(11);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
@@ -111,3 +119,50 @@ test("bundled sample and directory selection use verified imports", async ({
     .setInputFiles(resolve(root, "packet"));
   await expect(page.getByText("Packet verified. Summary ready.")).toBeVisible();
 });
+
+for (const variant of ["environment", "insufficient"] as const) {
+  test(`${variant} evidence withholds every delta`, async ({ page }) => {
+    const input = resolve(root, variant);
+    await cp("fixtures/collections/candidate", input, { recursive: true });
+    const manifestPath = resolve(input, "collection.json");
+    const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
+    if (variant === "environment") manifest.environment.viewport.width += 1;
+    else manifest.reports = manifest.reports.slice(0, 4);
+    await writeFile(manifestPath, JSON.stringify(manifest));
+    const out = resolve(root, `${variant}-packet`);
+    execFileSync(process.execPath, [
+      "src/cli/main.ts",
+      "build",
+      "--baseline",
+      "fixtures/collections/baseline",
+      "--candidate",
+      input,
+      "--out",
+      out,
+    ]);
+    await page.goto("/");
+    await page
+      .getByLabel("Packet directory", { exact: true })
+      .setInputFiles(out);
+    await expect(
+      page.getByText("Packet verified. Summary ready."),
+    ).toBeVisible();
+    await expect(
+      page.getByText(
+        variant === "environment"
+          ? "Environment mismatch — delta withheld"
+          : "Fewer than five samples per revision — delta withheld",
+        { exact: true },
+      ),
+    ).toHaveCount(3);
+    await expect(page.getByText("Median delta:", { exact: false })).toHaveCount(
+      0,
+    );
+    await page
+      .getByText("Inspect raw samples for LCP", { exact: true })
+      .click();
+    await expect(page.getByRole("row")).toHaveCount(
+      variant === "environment" ? 11 : 10,
+    );
+  });
+}

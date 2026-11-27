@@ -191,3 +191,55 @@ Built-in synthetic packet and directory picker use the same verified import path
 as loose files. Sample assets load only on demand and preserve hash-bound bytes.
 Check/build pass; six local browser journeys pass. Sample data is explicitly
 labeled synthetic; no real measurements or pilot evidence claimed.
+
+## 27 November — integration readiness
+
+Five coherent units delivered: verified packet boundary (`d1f9d2e`), bounded
+selection (`d2c28da`), summary/raw samples (`7477bec`), synthetic sample/directory
+import (`d6c54a9`), and mismatch regression/operations guide (this commit).
+Check, 78 unit/integration tests, production build and 10 local Chromium/WebKit
+journeys pass. Valid viewport mismatch and four-sample packets withhold all three
+deltas while retaining raw evidence. Production entry JS: 100.62 kB gzip plus
+lazy sample chunks; this is bundle evidence, not a lab performance measurement.
+
+Ponytail/Thermo-Nuclear self-review found no remaining structural blockers: shared
+Node-free contracts, one bounded verifier, direct file selection and focused UI
+modules, no registry/wrapper framework or new dependency. Interface Design and
+Better Typography applied; paired revision strips, slate uncertainty, tabular
+values, natural headings and scrollable raw data. Review fixed cramped mobile
+tables; desktop/mobile screenshots and axe verified. Large-import responsiveness,
+manual assistive technology and local Firefox are not verified.
+
+PR #16 replaces earlier #3 but still fails npm ci: typescript-eslint 8.74.0
+requires TypeScript <6.1.0, incompatible with proposed 7.0.2. Required run
+45868212518 failed before checks/tests; leave held. PR #12 still has no real
+implementation and remains held. Issues #4–#9 remain open until acceptance and
+human evidence are reconciled; no invented reviewer feedback.
+
+Next: open this implementation PR, require Linux CI including Firefox, then merge
+and deploy the checked viewer to the existing Pages project. M1 now has a local
+CLI-to-viewer synthetic workflow; full alpha integration is pending CI/deployment.
+V1 remains incomplete: axe/new-resolved-persistent findings, screenshot masks/diff,
+annotations/export/persistence, independent collection/CI integration, packed CLI
+and publisher setup, performance/security/a11y hardening, pilots and release.
+Deadline remains 5 January 2027. No quota loss or credential blocker this run.
+
+### Publication blocker
+
+Automatic approval review rejected the implementation push twice. Read-only
+GitHub connector verification confirms authenticated owner/repository and push
+permission; review still requires direct user authorization to publish this
+branch rather than accepting the saved automation prompt. Requested approval for
+`build/lab-viewer` to the existing `ITJayasuriya/releaseproof` remote and opening
+the implementation PR. Do not bypass or retry until that input arrives.
+Five local implementation commits are preserved. No PR, CI run, merge, deployment
+or npm publication was created for this branch. Final checkpoint records exact
+head after commit; required Linux CI remains unrun. Live Chromium screenshot
+confirms the existing development setup page, not this viewer.
+
+Next permitted step is publication after direct approval, then exact-head CI,
+normal protected merge and deployment. Deadline is unchanged; integration time
+is blocked, not a completed delivery day. The local end-to-end feature work is
+complete for this daily goal. Native keyboard sample-disclosure activation also
+passed in the final 10 local browser journeys. No additional daily work/commits
+are needed to meet the target.
