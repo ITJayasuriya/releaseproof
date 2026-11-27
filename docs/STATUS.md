@@ -173,3 +173,7 @@ unavailable reasons from raw Lighthouse evidence, and rejects forged normalized
 values or missing assets. Bounded JSON rejects excessive nesting and bad UTF-8.
 76 tests pass; check passed. No dependency changes or deployment. Next: bounded
 local selection, then summary and raw sample UI. Daily target retained: five.
+
+Bounded loose-file selection now checks filenames, duplicate names, file count and
+aggregate bytes before reading. Cancellation and missing assets fail explicitly.
+Check and 78 tests passed before UI wiring. Next: summary UI/browser journeys.
