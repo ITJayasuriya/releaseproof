@@ -273,3 +273,11 @@ HTML/URLs/check payloads are not retained; imported messages remain plain text.
 MIT test data, not a measured accessibility audit. No CLI/packet/viewer axe
 support yet. Next: conservative finding lifecycle matching and real-engine
 collector verification. PR16/12 heads and failed/action_required checks unchanged.
+
+Conservative axe comparison now matches exact rule/target paths, validates declared
+revision/scenario/environment/scope, and withholds all lifecycle labels on mismatch.
+Explicit passing/inapplicable coverage supports resolved observations; absent
+rules and incomplete coverage remain unknown. DOM target changes may appear as
+a resolved/new observation pair, never proof of a fix. Nine comparison regressions
+and TypeScript passed; no fuzzy equivalence or policy gating added. Next: real
+axe/Playwright collector verification.
