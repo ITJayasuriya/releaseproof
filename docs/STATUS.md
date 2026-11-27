@@ -243,3 +243,33 @@ is blocked, not a completed delivery day. The local end-to-end feature work is
 complete for this daily goal. Native keyboard sample-disclosure activation also
 passed in the final 10 local browser journeys. No additional daily work/commits
 are needed to meet the target.
+
+### 27 November — bounded recovery triage
+
+Recovered at 2026-11-27T15:59:10.562877+00:00. No prior writer lock found; acquired and released
+repository lock for checkpoint only. Exact local head remains `e4f6f7c43d95bc729a2c6a139ada3a5e52147a05`;
+retained all five daily commits and target five. No new implementation, tests,
+commits, publication or deployment; prior test evidence above remains historical.
+PR #16 head `3546700` is unchanged and quality run 45868212518 still failed.
+PR #12 head `7c5a0a3` is unchanged; workflow 45014582165 is action_required,
+not passed. Neither is merge-ready; no fork execution authorized.
+
+Earlier automatic approval rejection remains unresolved: direct owner approval
+is needed to push build/lab-viewer and open its PR. No retry or bypass attempted.
+Integration has remained blocked since the primary build; this invocation does
+not complete another delivery day. Next remains approved publication, exact-head
+Linux CI, protected merge and checked deployment. Original Jan 5 deadline and
+remaining v1 scope above are unchanged. Final checkpoint/status edits remain
+local for the next meaningful commit.
+
+## 28 November — axe evidence boundary
+
+Retained daily target: five. Viewer publication remains blocked by automatic
+approval review; no push retry or bypass. Independent M2 work adds a bounded
+axe-core 4.14.1 adapter: explicit four outcome groups, frame/shadow target
+boundaries, unknown impact, rule-error and ambiguous/duplicate result rejection.
+HTML/URLs/check payloads are not retained; imported messages remain plain text.
+12 new adapter tests and TypeScript check passed. Synthetic fixture is original
+MIT test data, not a measured accessibility audit. No CLI/packet/viewer axe
+support yet. Next: conservative finding lifecycle matching and real-engine
+collector verification. PR16/12 heads and failed/action_required checks unchanged.

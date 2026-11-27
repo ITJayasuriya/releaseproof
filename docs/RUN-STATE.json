@@ -1,30 +1,32 @@
 {
   "schema_version": 1,
-  "local_date": "2026-11-27",
-  "state": "blocked_other",
-  "planned_daily_goal": "Verified lab packet import and static summary/raw sample viewer",
+  "local_date": "2026-11-28",
+  "state": "in_progress",
+  "planned_daily_goal": "Strict axe evidence normalization and conservative finding lifecycle matching while viewer publication awaits approval",
   "commit_target": 5,
-  "completed_unit_ids": [
-    "verified-packet-contract",
-    "bounded-file-import",
-    "lab-summary",
-    "synthetic-sample-directory-import",
-    "mismatch-regressions-viewer-guide"
-  ],
-  "actual_commit_shas": ["d1f9d2e", "d2c28da", "7477bec", "d6c54a9"],
+  "completed_unit_ids": ["axe-bounded-adapter"],
+  "actual_commit_shas": [],
   "branch": "build/lab-viewer",
   "open_pr": null,
   "last_tested_sha": null,
   "actual_test_results": [
-    "npm run check passed",
-    "78 unit/integration tests passed",
-    "npm run build passed; 100.62 kB gzip entry JS plus lazy synthetic assets",
-    "10 Chromium/WebKit browser journeys passed; axe/focus/offline/mobile tested",
-    "Desktop Chromium/mobile WebKit screenshots visually inspected",
-    "Thermo-Nuclear self-review: no structural blockers; shared Node-free contracts, focused verifier/import/UI modules; no new dependencies"
+    "12 axe adapter tests passed",
+    "TypeScript noEmit passed"
   ],
-  "next_action": "After direct user approval, push build/lab-viewer to verified origin and create PR from prepared /tmp/releaseproof-viewer-pr.md; inspect exact-head required Linux CI, merge normally and deploy with revision marker",
-  "dirty_files": [],
+  "next_action": "Commit tested bounded axe adapter, then implement conservative lifecycle comparison",
+  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Auto-review rejected git push twice: saved automation authorization not accepted as direct user authorization for external publication, even after connector verified owner/repository/push permission. Approval requested; do not bypass.",
-  "updated_at": "2026-11-27T01:54:43.691817+00:00"
+  "updated_at": "2026-11-27T20:52:25.584507+00:00",
+  "previous_day": {
+    "local_date": "2026-11-27",
+    "commit_target": 5,
+    "actual_commit_shas": [
+      "d1f9d2e",
+      "d2c28da",
+      "7477bec",
+      "d6c54a9",
+      "e4f6f7c43d95bc729a2c6a139ada3a5e52147a05"
+    ],
+    "planned_daily_goal": "Verified lab packet import and static summary/raw sample viewer"
+  }
 }
