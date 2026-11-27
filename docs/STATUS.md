@@ -281,3 +281,11 @@ rules and incomplete coverage remain unknown. DOM target changes may appear as
 a resolved/new observation pair, never proof of a fix. Nine comparison regressions
 and TypeScript passed; no fuzzy equivalence or policy gating added. Next: real
 axe/Playwright collector verification.
+
+Full-page Playwright helper uses a fixed options/scope fingerprint and the installed
+axe-core 4.14.1 engine. Two actual Chromium/WebKit journeys collected unnamed/
+named controls and verified resolved observations plus tool-version disagreement.
+Localhost initially hit sandbox EPERM; authorized browser retry passed. Local
+Firefox remains unrun. This exercises actual axe output, unlike the synthetic
+unit fixtures. Caller metadata is declared, not independently attested. Next:
+hash-bound filesystem collection loader and documented independent recipe.
