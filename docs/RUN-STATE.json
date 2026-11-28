@@ -1,48 +1,51 @@
 {
   "schema_version": 1,
-  "local_date": "2026-11-28",
-  "state": "blocked_other",
-  "planned_daily_goal": "Strict axe evidence normalization and conservative finding lifecycle matching while viewer publication awaits approval",
-  "commit_target": 5,
-  "completed_unit_ids": [
-    "axe-bounded-adapter",
-    "axe-lifecycle-comparison",
-    "axe-playwright-collector",
-    "axe-hash-bound-loader",
-    "axe-development-cli-and-guide"
-  ],
-  "actual_commit_shas": [
-    "1dcda3c223b076bdb97bacbd0dfadddfadc860f7",
-    "530383122c26806a238635b358b758b13bbb08aa",
-    "d6cb5aa0b66902b91a1e453b0a9e8807ec6d456c",
-    "0c83cadf5ad1f875bbb869f248508d9afc779611"
-  ],
+  "local_date": "2026-11-29",
+  "state": "in_progress",
+  "planned_daily_goal": "Portable versioned axe packets with browser-safe raw evidence verification and development CLI",
+  "commit_target": 4,
+  "completed_unit_ids": ["shared-atomic-packet-writer"],
+  "actual_commit_shas": [],
   "branch": "build/lab-viewer",
   "open_pr": null,
-  "last_tested_sha": null,
+  "last_tested_sha": "3389e72344acb37c53605e4fa975e20035276e77",
   "actual_test_results": [
-    "npm run check passed",
-    "109 unit/filesystem/subprocess tests passed",
-    "npm run build passed; viewer entry unchanged at 100.62 kB gzip",
-    "12 Chromium/WebKit browser journeys passed including two real axe collector cases",
-    "Ponytail/Thermo-Nuclear self-review resolved unknown-impact fallback and repeated coverage scans; focused modules, no new dependencies/workflow changes",
-    "Live bundled Chromium screenshot inspected: existing setup marker unchanged; no deployment",
-    "Local Firefox and required Linux CI unrun for this unpublished branch"
+    "15 affected lab packet/axe collection tests passed",
+    "TypeScript passed after axe packet implementation"
   ],
-  "next_action": "Await direct owner push approval for build/lab-viewer; then update prepared PR description for viewer plus axe work, push/create PR, require exact-head Linux CI, protected merge and checked viewer deploy. Next implementation: versioned combined axe packet/viewer integration, then screenshots.",
-  "dirty_files": [],
+  "next_action": "Test standalone axe packet schema, raw reconstruction, tamper rejection and safe output; wire build-axe CLI after tests",
+  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Auto-review rejected git push twice: saved automation authorization not accepted as direct user authorization for external publication, even after connector verified owner/repository/push permission. Approval requested; do not bypass.",
-  "updated_at": "2026-11-27T21:04:42.673905+00:00",
+  "updated_at": "2026-11-28T20:43:37.261709+00:00",
   "previous_day": {
-    "local_date": "2026-11-27",
+    "local_date": "2026-11-28",
     "commit_target": 5,
     "actual_commit_shas": [
-      "d1f9d2e",
-      "d2c28da",
-      "7477bec",
-      "d6c54a9",
-      "e4f6f7c43d95bc729a2c6a139ada3a5e52147a05"
+      "1dcda3c223b076bdb97bacbd0dfadddfadc860f7",
+      "530383122c26806a238635b358b758b13bbb08aa",
+      "d6cb5aa0b66902b91a1e453b0a9e8807ec6d456c",
+      "0c83cadf5ad1f875bbb869f248508d9afc779611",
+      "3389e72344acb37c53605e4fa975e20035276e77"
     ],
-    "planned_daily_goal": "Verified lab packet import and static summary/raw sample viewer"
+    "planned_daily_goal": "Strict axe evidence normalization and conservative finding lifecycle matching while viewer publication awaits approval"
+  },
+  "recovery_triage": {
+    "checked_at": "2026-11-28T15:44:27.432291+00:00",
+    "head": "3389e72344acb37c53605e4fa975e20035276e77",
+    "open_prs": [
+      {
+        "number": 16,
+        "head": "354670038f41b94d9946bac2dd3c87d5639b32db",
+        "ci": "failure",
+        "run": 45868212518
+      },
+      {
+        "number": 12,
+        "head": "7c5a0a36736c73be6edeaf9571735d3e8fe6c7af",
+        "ci": "action_required",
+        "run": 45014582165
+      }
+    ],
+    "outcome": "No merge-ready PR; retained daily 5/5 local units and publication blocker. No tests, commits or external mutations repeated."
   }
 }

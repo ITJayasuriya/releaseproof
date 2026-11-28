@@ -1,20 +1,9 @@
+import { axeCollectionSchema } from "./axe-collection-schema.ts";
+export { axeCollectionSchema } from "./axe-collection-schema.ts";
 import { createHash } from "node:crypto";
-import { z } from "zod";
-import { axeContextSchema } from "./compare-axe.ts";
-import { sha256Schema } from "./collection-schema.ts";
 import { readAxe } from "./axe.ts";
 import { localJsonReader } from "./local-files.ts";
 import { parseJson } from "./json.ts";
-
-export const axeCollectionSchema = z.strictObject({
-  schemaVersion: z.literal(1),
-  kind: z.literal("releaseproof-axe-collection"),
-  context: axeContextSchema,
-  report: z.strictObject({
-    path: z.string().min(1).max(1024),
-    sha256: sha256Schema,
-  }),
-});
 
 export async function loadAxeCollection(directory: string) {
   const read = await localJsonReader(directory);

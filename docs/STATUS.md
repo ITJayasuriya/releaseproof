@@ -337,3 +337,34 @@ checked viewer. Combined axe packet/viewer support, screenshots/masks/diff,
 annotations/local persistence/exports, scenario navigation, safe CI/baseline
 lifecycle integration, independent sample/pilots, packed install/trusted publisher,
 performance/security/accessibility hardening and release gates remain unfinished.
+
+### 28 November — bounded recovery triage
+
+Recovered at 2026-11-28T15:44:27.432291+00:00. No prior writer lock; acquired repository lock for
+checkpoint only. Retained target five, all five completed local units and head
+`3389e72344acb37c53605e4fa975e20035276e77`. GitHub connector confirms only
+PRs #16/#12 open, unchanged heads `3546700`/`7c5a0a3`; CI runs
+45868212518/45014582165 remain failure/action_required. Neither is merge-ready.
+No implementation, tests, commits, publication or deployment repeated. Prior
+109 tests/check/build and 12 local browser journeys remain historical evidence;
+Linux CI/local Firefox unrun for this unpublished branch. No new review findings.
+
+Automatic approval review previously rejected push because saved automation
+authorization was not accepted as direct owner publication approval; no retry or
+bypass. Next: direct owner approval for build/lab-viewer push and PR, updated
+viewer-plus-axe PR body, exact-head Linux CI, protected merge, checked deployment.
+Integration remains blocked since Nov 27; this is not another completed delivery
+day. Jan 5 deadline and remaining v1 scope above remain unchanged. Checkpoint and
+status edits intentionally uncommitted for the next meaningful work commit.
+Own writer lock released at exit.
+
+## 29 November — portable axe packets in progress
+
+Daily target selected once: four. Existing viewer publication rejection remains;
+no retry or bypass. PR16 retains failed CI45868212518; PR12 retains
+action_required45014582165, unchanged heads and prior substantive blockers.
+Extracted the existing atomic packet output writer for both evidence kinds and
+moved the axe collection contract to a browser-safe module. Existing lab v1 bytes,
+no-overwrite, output isolation and cleanup behavior retained; 15 affected tests
+passed. No dependency or workflow change. Next: axe packet contract, verification,
+CLI generation and regression tests. Combined evidence/viewer remains pending.
