@@ -1,7 +1,7 @@
 # Development axe collection and comparison
 
-28 November 2026. Internal alpha API, not a published package. The development
-CLI can compare hash-bound axe collections; the lab packet format and static
+29 November 2026. Internal alpha API, not a published package. The development
+CLI can compare and package hash-bound axe collections; the lab packet format and static
 viewer still explicitly report axe as unsupported. Screenshot evidence, human
 equivalence decisions and review exports are separate unfinished workflows.
 
@@ -121,3 +121,31 @@ versions, incomplete coverage, target changes, hash mismatch, unsafe paths and
 bounded malformed-input diagnostics. `fixtures/axe/synthetic.json` is original
 MIT synthetic test data, not a measured audit. This local integration is not an
 independent repository pilot; that release gate remains open.
+
+## Build a portable axe packet
+
+```sh
+npm run cli -- build-axe --baseline artifacts/baseline --candidate artifacts/candidate --out artifacts/axe-packet
+```
+
+The output contains `packet.json` and content-addressed raw JSON under `assets/`.
+Keep the entire directory together. Input and output must not overlap; output
+must be new. A sibling lock and staging-directory rename preserve existing
+outputs on failure. Use stable trusted parent directories, as for lab build;
+this is not a sandbox against hostile concurrent filesystem changes. Leftover
+staging/locks after abrupt termination require confirming the builder stopped
+before removal. No output is written until both collections validate.
+
+The separate `releaseproof-axe` kind, schemaVersion 1, adapterVersion 1 records
+both contexts and raw manifest/report hashes. IDs hash the deterministic packet
+bytes. `verifyAxePacket` reconstructs observations from bounded hash-checked raw
+assets; it rejects conflicting contexts or references and never accepts supplied
+lifecycle results. All assets can be moved without retaining source directories.
+The stdout comparison is informational and includes explicit mismatch/unknown
+states. Exit codes match `compare-axe`; no configured release policy exists.
+
+The current lab viewer rejects axe packets visibly. Combined lab/axe packets and
+axe review UI remain unfinished; this command does not claim either capability.
+Raw HTML and URL payloads remain in copied original reports even though excluded
+from normalized observations. Review every raw asset before sharing; hashing is
+integrity checking, not anonymization, identity attestation or safe-release proof.

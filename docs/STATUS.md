@@ -377,3 +377,10 @@ portability without source directories, deterministic output, tampering, unknown
 versions/fields, missing assets, mismatch and output preservation. Check passed.
 Lab-only viewer visibly rejects this separate kind; combined viewer integration
 is still pending. Next: CLI command and exported structural schema.
+
+Development CLI `build-axe --baseline <dir> --candidate <dir> --out <new-dir>`
+now emits portable packet.json/assets plus informational stdout. Real subprocess
+regression proves roundtrip and malformed-input exit2 without payload exposure or
+partial output. Existing compare-axe/lab commands preserved. All119 tests and
+check passed. Privacy and recovery instructions in AXE.md distinguish normalized
+text from sensitive original DOM/URL payloads. No npm publication or UI claim.

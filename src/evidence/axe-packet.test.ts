@@ -1,3 +1,5 @@
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 import { createHash } from "node:crypto";
 import {
   mkdtemp,
@@ -132,4 +134,38 @@ it("preserves existing output, rejects overlap and cleans up locks on failure", 
   await expect(
     buildAxePacket(baseline, candidate, join(baseline, "out")),
   ).rejects.toThrow("overlap");
+});
+
+it("builds portable packets through Node CLI and invalid input leaves no output or payload leak", async () => {
+  const exec = promisify(execFile);
+  const args = [
+    new URL("../cli/main.ts", import.meta.url).pathname,
+    "build-axe",
+    "--baseline",
+    baseline,
+    "--candidate",
+    candidate,
+    "--out",
+    output,
+  ];
+  const result = await exec(process.execPath, args);
+  expect(result.stderr).toBe("");
+  expect(JSON.parse(result.stdout).packetId).toBe(
+    (await verifyAxePacket(await bytes(), asset)).packetId,
+  );
+  await rm(output, { recursive: true });
+  await writeFile(
+    join(candidate, "axe-collection.json"),
+    '{"PRIVATE_TOKEN":oops}',
+  );
+  try {
+    await exec(process.execPath, args);
+    throw new Error("Expected invalid input");
+  } catch (error) {
+    expect(error).toMatchObject({ code: 2 });
+    expect(String((error as { stderr: string }).stderr)).not.toContain(
+      "PRIVATE_TOKEN",
+    );
+  }
+  expect(await readdir(root)).toEqual(["baseline", "candidate"]);
 });
