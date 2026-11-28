@@ -368,3 +368,12 @@ moved the axe collection contract to a browser-safe module. Existing lab v1 byte
 no-overwrite, output isolation and cleanup behavior retained; 15 affected tests
 passed. No dependency or workflow change. Next: axe packet contract, verification,
 CLI generation and regression tests. Combined evidence/viewer remains pending.
+
+Portable standalone `releaseproof-axe` v1 contract and builder now preserve raw
+content-addressed report/collection assets. Browser-safe verification reconstructs
+findings, validates metadata/version/hash relationships, deduplicates assets and
+withholds lifecycle labels on scope mismatch. Nine new tests cover roundtrip,
+portability without source directories, deterministic output, tampering, unknown
+versions/fields, missing assets, mismatch and output preservation. Check passed.
+Lab-only viewer visibly rejects this separate kind; combined viewer integration
+is still pending. Next: CLI command and exported structural schema.
