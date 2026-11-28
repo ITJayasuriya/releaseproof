@@ -1,6 +1,6 @@
 # Status
 
-28 November 2026 — viewer plus axe development workflow implemented locally.
+29 November 2026 — viewer plus portable axe development packets implemented locally.
 Publication remains blocked; alpha integration and v1 unfinished.
 
 ## Delivered
@@ -384,3 +384,40 @@ regression proves roundtrip and malformed-input exit2 without payload exposure o
 partial output. Existing compare-axe/lab commands preserved. All119 tests and
 check passed. Privacy and recovery instructions in AXE.md distinguish normalized
 text from sensitive original DOM/URL payloads. No npm publication or UI claim.
+
+## 29 November — tested portable axe delivery
+
+Four coherent local units delivered: shared atomic output/browser-safe collection
+contract (`0c013d1`), portable axe packet/revalidation (`0eaf6fd`), development CLI
+and privacy/recovery guide (`52b81df`), strict exported structural contracts and
+drift coverage (this commit). Target four retained; no publication retried.
+Check,121 unit/filesystem/subprocess tests,build and12 Chromium/WebKit browser
+journeys passed. Initial localhost/browser sandbox failures were infrastructure
+restrictions; authorized retries passed. Firefox remains unrun locally; required
+Linux CI is blocked on branch publication. Viewer bundle unchanged100.62kB gzip.
+Live Chromium screenshot inspected: public setup marker unchanged, no deployment.
+
+Ponytail/Thermo-Nuclear self-review checked the entire daily diff: shared writer
+removes duplicated staging/locking logic, browser contract has no Node imports,
+raw hashes/context reconstruct findings, direct CLI dispatch, no dependency or
+workflow changes. Removed duplicate axe parsing from verifier; canonical comparison
+still validates adapter/tool agreement. No structural blocker or independent
+approval claimed. JSON Schema exports cover shape only; runtime integrity checks
+remain mandatory. No UI changes, so no new design review/screenshot journeys.
+
+Next: direct owner approval for push of `build/lab-viewer` and implementation PR;
+update PR description for viewer, axe collector/comparison and portable packets,
+require exact-head Linux CI, protected merge, checked deployment. Earlier automatic
+approval review rejected publication because saved automation authorization was
+not accepted as direct owner input; no bypass. Integration has been blocked since
+Nov27 (third daily build awaiting publication), reducing integration/feedback time.
+Deadline remains Jan5; this is local progress, not a completed integrated day.
+
+Independent next feature: combined lab/axe packet and accessible axe findings UI.
+Standalone axe packets remain visibly unsupported by the lab viewer. Remaining
+v1: combined evidence/scenario navigation, screenshots/manifests/masks/diffs,
+annotations/local persistence/exports, independent sample integration and actual
+secret-free CI/baseline lifecycle, packed CLI/trusted publisher, resource/security/
+a11y/performance hardening, pilot evidence and release verification. No quota loss,
+no npm publication and no claimed v1 completion. Final checkpoint records exact
+commit after commit creation and remains intentionally dirty for recovery.

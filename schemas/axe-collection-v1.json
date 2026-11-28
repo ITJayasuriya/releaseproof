@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": { "type": "number", "const": 1 },
+    "kind": { "type": "string", "const": "releaseproof-axe-collection" },
+    "context": {
+      "type": "object",
+      "properties": {
+        "revision": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+        "scenario": {
+          "type": "object",
+          "properties": {
+            "id": { "type": "string", "minLength": 1, "maxLength": 200 },
+            "routeLabel": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "state": { "type": "string", "minLength": 1, "maxLength": 200 }
+          },
+          "required": ["id", "routeLabel", "state"],
+          "additionalProperties": false
+        },
+        "environment": {
+          "type": "object",
+          "properties": {
+            "browser": { "type": "string", "minLength": 1, "maxLength": 200 },
+            "browserVersion": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "runner": { "type": "string", "minLength": 1, "maxLength": 200 },
+            "viewport": {
+              "type": "object",
+              "properties": {
+                "width": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 16384
+                },
+                "height": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 16384
+                },
+                "deviceScaleFactor": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 8
+                }
+              },
+              "required": ["width", "height", "deviceScaleFactor"],
+              "additionalProperties": false
+            },
+            "locale": { "type": "string", "minLength": 1, "maxLength": 200 },
+            "theme": { "type": "string", "enum": ["light", "dark"] },
+            "toolVersion": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "settingsFingerprint": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          "required": [
+            "browser",
+            "browserVersion",
+            "runner",
+            "viewport",
+            "locale",
+            "theme",
+            "toolVersion",
+            "settingsFingerprint"
+          ],
+          "additionalProperties": false
+        },
+        "scopeFingerprint": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      },
+      "required": ["revision", "scenario", "environment", "scopeFingerprint"],
+      "additionalProperties": false
+    },
+    "report": {
+      "type": "object",
+      "properties": {
+        "path": { "type": "string", "minLength": 1, "maxLength": 1024 },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      },
+      "required": ["path", "sha256"],
+      "additionalProperties": false
+    }
+  },
+  "required": ["schemaVersion", "kind", "context", "report"],
+  "additionalProperties": false
+}

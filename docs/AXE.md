@@ -149,3 +149,11 @@ axe review UI remain unfinished; this command does not claim either capability.
 Raw HTML and URL payloads remain in copied original reports even though excluded
 from normalized observations. Review every raw asset before sharing; hashing is
 integrity checking, not anonymization, identity attestation or safe-release proof.
+
+Structural contracts are exported at `schemas/axe-packet-v1.json` and
+`schemas/axe-collection-v1.json`; regenerate with `npm run schema:export:axe`.
+Drift tests compare them with the strict runtime validators. JSON Schema describes
+shape only: use runtime verification for raw hash relationships, version binding,
+resource limits and observed lifecycle reconstruction. Unknown fields/versions
+are rejected. No prior axe packet version exists to migrate; future incompatible
+changes require a new version and an explicit compatibility/migration policy.

@@ -2,7 +2,6 @@ import { z } from "zod";
 import { sha256Schema } from "./collection-schema.ts";
 import { axeContextSchema, compareAxe } from "./compare-axe.ts";
 import { axeCollectionSchema } from "./axe-collection-schema.ts";
-import { readAxe } from "./axe.ts";
 import { parseJson, COLLECTION_LIMIT } from "./json.ts";
 import { sha256 } from "./verify-packet.ts";
 
@@ -55,9 +54,6 @@ export async function verifyAxePacket(
     )
       throw new Error("axe packet references differ from raw collection");
     const bytes = await asset(reference.reportSha256);
-    const evidence = readAxe(bytes);
-    if (evidence.toolVersion !== reference.context.environment.toolVersion)
-      throw new Error("Declared axe tool version differs from report");
     return { bytes, context: reference.context };
   }
   const baseline = await side(packet.baseline);

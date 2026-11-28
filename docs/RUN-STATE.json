@@ -1,29 +1,36 @@
 {
   "schema_version": 1,
   "local_date": "2026-11-29",
-  "state": "in_progress",
+  "state": "blocked_other",
   "planned_daily_goal": "Portable versioned axe packets with browser-safe raw evidence verification and development CLI",
   "commit_target": 4,
   "completed_unit_ids": [
     "shared-atomic-packet-writer",
     "portable-axe-packet-verification",
-    "build-axe-development-cli"
+    "build-axe-development-cli",
+    "exported-axe-structural-contracts"
   ],
   "actual_commit_shas": [
     "0c013d1ea4f219e5b4b737a9e7aa032b2f7d30ae",
-    "0eaf6fdbcc63e8105e50d33cd009b72caf83f0c8"
+    "0eaf6fdbcc63e8105e50d33cd009b72caf83f0c8",
+    "52b81df96046b66f37055052386348277e82cd84"
   ],
   "branch": "build/lab-viewer",
   "open_pr": null,
   "last_tested_sha": "3389e72344acb37c53605e4fa975e20035276e77",
   "actual_test_results": [
     "npm run check passed",
-    "119 unit/filesystem/subprocess tests passed"
+    "121 unit/filesystem/subprocess tests passed",
+    "npm run build passed; viewer entry unchanged 100.62 kB gzip",
+    "12 local Chromium/WebKit journeys passed after authorized localhost sandbox retry",
+    "Ponytail/Thermo-Nuclear self-review removed duplicate axe report parsing; shared atomic writer preserves lab output/no-overwrite behavior",
+    "Live bundled Chromium setup page and screenshot verified unchanged; no deployment",
+    "Local Firefox and required Linux CI unrun"
   ],
-  "next_action": "Export axe packet and collection JSON Schema with drift tests; run final build/browser regression and structural review",
-  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
+  "next_action": "Direct owner approval required for build/lab-viewer push and implementation PR. Then exact-head Linux CI, normal merge and checked deployment. Next independent unit: combined lab/axe packet and accessible axe viewer.",
+  "dirty_files": ["docs/RUN-STATE.json"],
   "blocker": "Auto-review rejected git push twice: saved automation authorization not accepted as direct user authorization for external publication, even after connector verified owner/repository/push permission. Approval requested; do not bypass.",
-  "updated_at": "2026-11-28T20:45:18.780746+00:00",
+  "updated_at": "2026-11-28T20:47:42.722414+00:00",
   "previous_day": {
     "local_date": "2026-11-28",
     "commit_target": 5,
@@ -35,24 +42,5 @@
       "3389e72344acb37c53605e4fa975e20035276e77"
     ],
     "planned_daily_goal": "Strict axe evidence normalization and conservative finding lifecycle matching while viewer publication awaits approval"
-  },
-  "recovery_triage": {
-    "checked_at": "2026-11-28T15:44:27.432291+00:00",
-    "head": "3389e72344acb37c53605e4fa975e20035276e77",
-    "open_prs": [
-      {
-        "number": 16,
-        "head": "354670038f41b94d9946bac2dd3c87d5639b32db",
-        "ci": "failure",
-        "run": 45868212518
-      },
-      {
-        "number": 12,
-        "head": "7c5a0a36736c73be6edeaf9571735d3e8fe6c7af",
-        "ci": "action_required",
-        "run": 45014582165
-      }
-    ],
-    "outcome": "No merge-ready PR; retained daily 5/5 local units and publication blocker. No tests, commits or external mutations repeated."
   }
 }
