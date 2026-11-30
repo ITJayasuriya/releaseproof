@@ -267,3 +267,25 @@ footer {
 table {
   min-width: 640px;
 }
+
+.finding {
+  overflow-wrap: anywhere;
+}
+.finding-counts {
+  font-variant-numeric: tabular-nums;
+}
+select {
+  font: inherit;
+  font-size: 1rem;
+  max-width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  color: inherit;
+  background: white;
+}
+.finding-counts > div {
+  grid-template-columns: minmax(12ch, 24ch) 1fr;
+}
+select {
+  min-height: 44px;
+}

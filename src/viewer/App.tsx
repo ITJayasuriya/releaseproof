@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { importPacket } from "./import-packet.ts";
 import { syntheticFiles } from "./sample.ts";
+import { AxeSummary } from "./AxeSummary.tsx";
 import { Summary } from "./Summary.tsx";
 
 type Loaded = Awaited<ReturnType<typeof importPacket>>;
@@ -47,7 +48,7 @@ export function App() {
         <a href="./" className="brand">
           ReleaseProof
         </a>
-        <span>Evidence desk · lab alpha</span>
+        <span>Evidence desk · development alpha</span>
         <a href="https://github.com/ITJayasuriya/releaseproof">
           Source and compatibility
         </a>
@@ -64,7 +65,7 @@ export function App() {
           </p>
         </div>
         <section className="import" aria-labelledby="import-heading">
-          <h2 id="import-heading">Open a lab packet</h2>
+          <h2 id="import-heading">Open an evidence packet</h2>
           <p>
             Select packet.json and its content-addressed JSON assets together.
             Files stay in this browser session; nothing is uploaded or saved.
@@ -145,20 +146,20 @@ export function App() {
             {loaded.kind === "lab" ? (
               <Summary packet={loaded.packet} />
             ) : (
-              <p>
-                Axe raw evidence verified. Finding inspection is not available
-                in this build.
-              </p>
+              <AxeSummary
+                key={loaded.packetId}
+                comparison={loaded.comparison}
+              />
             )}
           </>
         ) : (
           <section>
             <h2>Evidence before judgment</h2>
             <p>
-              This alpha accepts ReleaseProof lab packets from the development
-              CLI. It supports Lighthouse 13.6.0 LCP, CLS and lab TBT.
-              Accessibility findings, screenshots and review annotations are
-              still being built.
+              This alpha accepts ReleaseProof lab and axe packets from the
+              development CLI. It supports Lighthouse 13.6.0 LCP, CLS and lab
+              TBT, plus axe-core 4.14.1 observations. Screenshots and review
+              annotations are still being built.
             </p>
             <p>
               Use the documented synthetic collections to create a packet.

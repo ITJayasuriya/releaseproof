@@ -458,3 +458,13 @@ packets, altered assets and unsupported kinds/versions. 122 tests passed. Existi
 lab behavior remains supported. Publication rejection from Nov27 remains binding;
 no push retry, PR, merge, deployment or npm publication. Next: accessible axe
 inspection, mismatch/unknown states and real CLI browser coverage.
+
+Axe inspection now shows paired provenance, exact-target lifecycles and unknown
+reasons, rule coverage, raw observation disclosures and a native lifecycle filter.
+Mismatches withhold counts while retaining each side's observations. HTML-like
+report text is inert. Check/build and all16 Chromium/WebKit journeys passed
+(after authorized localhost sandbox retry); desktop Chromium/mobile WebKit
+screenshots inspected and automated axe passed. Review simplified repeated
+filtering and widened mobile count labels. No dependencies/workflows changed.
+Local Firefox, Linux CI, manual assistive technology and large-packet performance
+remain unverified. Next: bundled reproducible axe sample through the same importer.
