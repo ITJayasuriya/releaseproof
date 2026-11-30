@@ -1,6 +1,6 @@
 # Status
 
-29 November 2026 — viewer plus portable axe development packets implemented locally.
+30 November 2026 — lab and axe viewers plus portable development packets implemented locally.
 Publication remains blocked; alpha integration and v1 unfinished.
 
 ## Delivered
@@ -468,3 +468,34 @@ screenshots inspected and automated axe passed. Review simplified repeated
 filtering and widened mobile count labels. No dependencies/workflows changed.
 Local Firefox, Linux CI, manual assistive technology and large-packet performance
 remain unverified. Next: bundled reproducible axe sample through the same importer.
+
+The bundled axe sample now demonstrates all four lifecycles through the same
+verified importer, with reproducible original MIT source collections and honest
+synthetic metadata. Sample switching resets filters. All18 local Chromium/WebKit
+journeys passed, including axe sample and existing lab paths. 122 unit/integration
+tests passed; final build/check follow fixture refresh. Initial JS about103.44kB
+gzip (bundle evidence, not a measured performance claim).
+
+Ponytail/Thermo-Nuclear self-review kept lifecycle computation in the existing
+comparison module and packet verification in existing boundaries; the UI only
+presents typed results. Removed duplicate filtering; used native select/details
+and preserved frame/shadow target boundaries. Desktop/mobile screenshots checked;
+mobile count labels widened and native select has44px minimum height. No
+independent review or human pilot claimed. No weekly whole-project audit claimed
+in this run (day6); next primary day should assess pace and audit the whole project.
+
+PR triage: #12 unchanged7c5a0a3 remains action_required and lacks implementation;
+#18 unchanged9df3e4c still fails CI (TypeScript7/linter peer incompatibility);
+#17 unchanged68494a6 is green but unused routing dependency remains deferred.
+No PR is ready and necessary to merge for this feature. No publication retry.
+Integration has been blocked sinceNov27; deadline remainsJan5 with reduced
+integration buffer. Software v1 and external pilot evidence are incomplete.
+Next: owner-approved push/PR, exact-head Linux CI, protected merge and deployment;
+independent critical path: combined evidence manifest, screenshots/masks/diff,
+annotations/JSON-Markdown export, independent CI/baseline integration, packed CLI,
+security/performance/accessibility hardening and verified publishing/release.
+
+Final check/build passed after sample byte refresh. Live Chromium inspection confirms
+the unchanged setup page at https://isuru-releaseproof.pages.dev; no deployment.
+Three meaningful commits fulfill the retained target; publication remains blocked
+and this is not recorded as an integrated completed delivery day.

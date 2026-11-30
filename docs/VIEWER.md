@@ -1,10 +1,11 @@
-# Lab viewer alpha
+# Evidence viewer alpha
 
 Run `npm ci`, `npm run dev`, then open the printed localhost URL. Choose **Open
 synthetic sample** to inspect an invented baseline/candidate comparison. These
 values are engineering fixtures, not real performance measurements or proof of
 user demand. LCP changes by 250 ms; CLS is unchanged; TBT is zero with an undefined
-percentage. Accessibility and screenshot evidence are explicitly unsupported.
+percentage. This lab packet has no accessibility or screenshot evidence. Choose **Open
+synthetic axe sample** for four illustrative accessibility lifecycles.
 
 ## Review your own lab packet
 
@@ -54,3 +55,29 @@ Serve production builds over HTTP(S), using `npm run build` / `npm run preview`.
 No `file://` fetch promise is made. A deployment build sets `VITE_BUILD_SHA` to its
 actual source revision and verifies the footer after publication. Source and
 measurement provenance are separate concepts.
+
+## Inspect axe observations
+
+Use `build-axe` as documented in [AXE.md](AXE.md), then import the generated
+packet directory or loose JSON files. The viewer verifies collection/report
+hashes and reconstructs findings from supported axe-core 4.14.1 reports.
+
+Compare the provenance pair and expand **Reported rule coverage**. Matching
+scenario, environment and audit scope allow exact rule/target lifecycle matching:
+newly observed, persistent, resolved observation or unknown. Use **Observation
+lifecycle** to filter, then expand a finding to inspect both revisions. Incomplete
+nodes and missing/incomplete counterpart rule coverage remain unknown. Selector
+changes can make an old issue appear new; a resolved observation does not prove
+that a particular node was fixed or that the page conforms to WCAG.
+
+Mismatched evidence withholds lifecycle counts and offers each side's raw nodes.
+No failing nodes in an audit is an observation, never release approval. Report
+messages/selectors are plain text, including HTML-like strings; imported help
+URLs and HTML are not executed or navigated.
+
+The bundled axe sample is original MIT synthetic data with invented metadata,
+not a real audit. Source collections and reproduction command are in
+[the fixture guide](../fixtures/axe/collections/README.md). It is fetched lazily
+and passes the same importer as local evidence. Switching packets resets filters.
+Lab and axe packets remain separate; combined evidence, scenario navigation,
+screenshots, annotations and exports are still pending.

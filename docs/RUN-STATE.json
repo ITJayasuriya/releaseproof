@@ -1,23 +1,34 @@
 {
   "schema_version": 1,
   "local_date": "2026-11-30",
-  "state": "in_progress",
+  "state": "blocked_other",
   "planned_daily_goal": "Verified standalone axe packet import and accessible finding lifecycle viewer",
   "commit_target": 3,
-  "completed_unit_ids": ["axe-picker-dispatch", "axe-lifecycle-viewer"],
-  "actual_commit_shas": ["12bedc9110a457cb472f4b8fc2df1ac452b2f0de"],
+  "completed_unit_ids": [
+    "axe-picker-dispatch",
+    "axe-lifecycle-viewer",
+    "bundled-axe-sample"
+  ],
+  "actual_commit_shas": [
+    "12bedc9110a457cb472f4b8fc2df1ac452b2f0de",
+    "4d48063b48bdff54ac0fb81a7680f890754e1b14"
+  ],
   "branch": "build/lab-viewer",
   "open_pr": null,
-  "last_tested_sha": "42ef71ced5adf20fe854f21a55d6c88276c9d006",
+  "last_tested_sha": null,
   "actual_test_results": [
-    "122 unit/integration tests passed",
-    "check/build passed before review refinements",
-    "16 local Chromium/WebKit journeys passed; screenshot and axe inspection passed"
+    "npm run check passed",
+    "122 unit/filesystem/subprocess tests passed",
+    "npm run build passed; initial JS 103.44 kB gzip",
+    "18 local Chromium/WebKit journeys passed after authorized localhost retry",
+    "Desktop Chromium/mobile WebKit screenshots inspected; keyboard/filter/offline/recovery/inert HTML and axe passed",
+    "Live setup page verified unchanged in Chromium; no deployment",
+    "Local Firefox, required Linux CI, manual assistive technology and large-packet performance unrun"
   ],
-  "next_action": "Bundle reproducible synthetic axe packet and recheck affected browser paths",
-  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
-  "blocker": "Auto-review rejected git push twice: saved automation authorization not accepted as direct user authorization for external publication, even after connector verified owner/repository/push permission. Approval requested; do not bypass.",
-  "updated_at": "2026-11-30T14:12:28.174453+00:00",
+  "next_action": "Owner approval for existing branch push/PR, then exact-head Linux CI, protected merge/deploy; next independent unit combined evidence manifest and screenshot boundary",
+  "dirty_files": ["docs/RUN-STATE.json"],
+  "blocker": "Prior auto-review rejection of branch push/PR remains binding pending direct owner approval; not retried or bypassed",
+  "updated_at": "2026-11-30T14:14:53.768840+00:00",
   "previous_day": {
     "local_date": "2026-11-29",
     "commit_target": 4,

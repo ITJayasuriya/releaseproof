@@ -166,3 +166,27 @@ test("scope mismatch withholds lifecycle claims and a rejected packet can recove
   await page.getByLabel("Packet directory", { exact: true }).setInputFiles(out);
   await expect(page.getByText("Packet verified. Summary ready.")).toBeVisible();
 });
+
+test("bundled synthetic axe sample exposes all four lifecycles and resets filters", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: "Open synthetic axe sample", exact: true })
+    .click();
+  await expect(page.getByText("4 observations shown")).toBeVisible();
+  await page.getByLabel("Observation lifecycle").selectOption("unknown");
+  await expect(
+    page.getByText("1 observation shown", { exact: true }),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Open synthetic sample", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Lab metric comparison", exact: true }),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Open synthetic axe sample", exact: true })
+    .click();
+  await expect(page.getByText("4 observations shown")).toBeVisible();
+});

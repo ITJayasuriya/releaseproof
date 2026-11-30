@@ -11,7 +11,7 @@ export function App() {
   const [error, setError] = useState("");
   const active = useRef<AbortController | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
-  async function open(files: File[] | "sample") {
+  async function open(files: File[] | "sample" | "axe-sample") {
     active.current?.abort();
     const controller = new AbortController();
     active.current = controller;
@@ -20,7 +20,9 @@ export function App() {
     setLoaded(null);
     try {
       const result = await importPacket(
-        files === "sample" ? await syntheticFiles() : files,
+        typeof files === "string"
+          ? await syntheticFiles(files === "sample" ? "lab" : "axe")
+          : files,
         controller.signal,
       );
       if (!controller.signal.aborted) {
@@ -72,6 +74,9 @@ export function App() {
           </p>
           <button disabled={busy} onClick={() => void open("sample")}>
             Open synthetic sample
+          </button>
+          <button disabled={busy} onClick={() => void open("axe-sample")}>
+            Open synthetic axe sample
           </button>
           <p>
             The bundled sample uses invented revisions and measurements for

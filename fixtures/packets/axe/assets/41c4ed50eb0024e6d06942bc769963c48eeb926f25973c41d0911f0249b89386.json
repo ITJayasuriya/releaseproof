@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "kind": "releaseproof-axe-collection",
+  "context": {
+    "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "scenario": {
+      "id": "home",
+      "routeLabel": "/",
+      "state": "synthetic-ready"
+    },
+    "environment": {
+      "browser": "Chromium",
+      "browserVersion": "synthetic-not-measured",
+      "runner": "synthetic-fixture",
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "deviceScaleFactor": 1
+      },
+      "locale": "en",
+      "theme": "light",
+      "toolVersion": "4.14.1",
+      "settingsFingerprint": "synthetic-v1"
+    },
+    "scopeFingerprint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  },
+  "report": {
+    "path": "report.json",
+    "sha256": "4fe122ff33a7066ab22b519310bb781287ac70db4b08779c2ffd3046ac4bfa2a"
+  }
+}
