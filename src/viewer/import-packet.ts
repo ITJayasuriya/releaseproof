@@ -1,3 +1,5 @@
+import { verifyAxePacket } from "../evidence/axe-packet.ts";
+import { parseJson } from "../evidence/json.ts";
 import { COLLECTION_LIMIT, JSON_LIMIT } from "../evidence/json.ts";
 import { verifyLabPacket } from "../evidence/verify-packet.ts";
 
@@ -34,9 +36,16 @@ export async function importPacket(
       throw new Error("File size changed during import");
     return bytes;
   }
-  const result = await verifyLabPacket(await read("packet.json"), (path) =>
-    read(path.slice("assets/".length)),
-  );
+  const bytes = await read("packet.json");
+  const manifest = parseJson(bytes);
+  const readAsset = (path: string) => read(path.slice("assets/".length));
+  const result =
+    typeof manifest === "object" &&
+    manifest !== null &&
+    "kind" in manifest &&
+    manifest.kind === "releaseproof-axe"
+      ? { kind: "axe" as const, ...(await verifyAxePacket(bytes, readAsset)) }
+      : { kind: "lab" as const, ...(await verifyLabPacket(bytes, readAsset)) };
   signal.throwIfAborted();
   return result;
 }

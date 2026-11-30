@@ -142,7 +142,14 @@ export function App() {
             <p className="packet-id">
               Packet SHA-256 <code>{loaded.packetId}</code>
             </p>
-            <Summary packet={loaded.packet} />
+            {loaded.kind === "lab" ? (
+              <Summary packet={loaded.packet} />
+            ) : (
+              <p>
+                Axe raw evidence verified. Finding inspection is not available
+                in this build.
+              </p>
+            )}
           </>
         ) : (
           <section>

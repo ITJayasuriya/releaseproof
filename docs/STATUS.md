@@ -421,3 +421,40 @@ secret-free CI/baseline lifecycle, packed CLI/trusted publisher, resource/securi
 a11y/performance hardening, pilot evidence and release verification. No quota loss,
 no npm publication and no claimed v1 completion. Final checkpoint records exact
 commit after commit creation and remains intentionally dirty for recovery.
+
+## 29 November — bounded recovery triage
+
+Recovered at 2026-11-29T15:49:17.507525+00:00. No existing writer lock; own atomic lock acquired
+and released. Reconciled all four retained daily SHAs with actual history; head
+remains `42ef71ced5adf20fe854f21a55d6c88276c9d006`, matching last tested revision.
+No target reroll, duplicate units, new implementation commits or repeated tests.
+Earlier check/121 tests/build/12 local browser passes remain historical evidence;
+Linux CI for the implementation branch remains unavailable until publication.
+
+Open PRs now #12/#17/#18. Dependabot closed #16 as superseded, not merged.
+#18 head `9df3e4c` failed quality run46270858843 at npm ci; remaining checks
+were skipped. Proposed TypeScript7 still conflicts with typescript-eslint8.74
+peer <6.1.0; do not force install. #12 unchanged `7c5a0a3` remains
+action_required45014582165 with prior implementation/test blockers.
+#17 head `68494a6` changes only React Router8.5.2 to8.5.3 and integrity pins;
+quality run46270734201 passed install/check/tests/build/all Linux browsers.
+Reviewed actual diff and supplied upstream patch notes; no structural change.
+Router has no imports in current src/tests, so this unused dependency patch does
+not unblock required behavior and is deferred, not merged to clear the queue.
+
+Automatic publication rejection remains binding; no push/PR/deploy retry or
+bypass. Direct owner approval for build/lab-viewer push+PR remains next action,
+then exact-head Linux CI/protected merge/deploy. Integration blocked sinceNov27;
+Jan5 deadline unchanged, v1 unfinished. No new live/browser check, no npm publish,
+no quota loss or extra completed day. Status/checkpoint remain intentionally
+uncommitted for the next meaningful implementation commit.
+
+## 30 November — axe import boundary
+
+Daily target selected once: three coherent commits. The local picker now dispatches
+lab and standalone axe packets through their existing strict verifiers; it never
+trusts serialized findings. Regression coverage exercises filesystem-built axe
+packets, altered assets and unsupported kinds/versions. 122 tests passed. Existing
+lab behavior remains supported. Publication rejection from Nov27 remains binding;
+no push retry, PR, merge, deployment or npm publication. Next: accessible axe
+inspection, mismatch/unknown states and real CLI browser coverage.

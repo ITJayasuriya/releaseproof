@@ -1,46 +1,61 @@
 {
   "schema_version": 1,
-  "local_date": "2026-11-29",
-  "state": "blocked_other",
-  "planned_daily_goal": "Portable versioned axe packets with browser-safe raw evidence verification and development CLI",
-  "commit_target": 4,
-  "completed_unit_ids": [
-    "shared-atomic-packet-writer",
-    "portable-axe-packet-verification",
-    "build-axe-development-cli",
-    "exported-axe-structural-contracts"
-  ],
-  "actual_commit_shas": [
-    "0c013d1ea4f219e5b4b737a9e7aa032b2f7d30ae",
-    "0eaf6fdbcc63e8105e50d33cd009b72caf83f0c8",
-    "52b81df96046b66f37055052386348277e82cd84"
-  ],
+  "local_date": "2026-11-30",
+  "state": "in_progress",
+  "planned_daily_goal": "Verified standalone axe packet import and accessible finding lifecycle viewer",
+  "commit_target": 3,
+  "completed_unit_ids": ["axe-picker-dispatch"],
+  "actual_commit_shas": [],
   "branch": "build/lab-viewer",
   "open_pr": null,
-  "last_tested_sha": "3389e72344acb37c53605e4fa975e20035276e77",
+  "last_tested_sha": "42ef71ced5adf20fe854f21a55d6c88276c9d006",
   "actual_test_results": [
-    "npm run check passed",
-    "121 unit/filesystem/subprocess tests passed",
-    "npm run build passed; viewer entry unchanged 100.62 kB gzip",
-    "12 local Chromium/WebKit journeys passed after authorized localhost sandbox retry",
-    "Ponytail/Thermo-Nuclear self-review removed duplicate axe report parsing; shared atomic writer preserves lab output/no-overwrite behavior",
-    "Live bundled Chromium setup page and screenshot verified unchanged; no deployment",
-    "Local Firefox and required Linux CI unrun"
+    "122 unit/integration tests passed; final check/build/browser tests pending"
   ],
-  "next_action": "Direct owner approval required for build/lab-viewer push and implementation PR. Then exact-head Linux CI, normal merge and checked deployment. Next independent unit: combined lab/axe packet and accessible axe viewer.",
-  "dirty_files": ["docs/RUN-STATE.json"],
+  "next_action": "Finish accessible axe summary and CLI-to-browser lifecycle/mismatch regressions",
+  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Auto-review rejected git push twice: saved automation authorization not accepted as direct user authorization for external publication, even after connector verified owner/repository/push permission. Approval requested; do not bypass.",
-  "updated_at": "2026-11-28T20:47:42.722414+00:00",
+  "updated_at": "2026-11-30T14:10:03.772334+00:00",
   "previous_day": {
-    "local_date": "2026-11-28",
-    "commit_target": 5,
+    "local_date": "2026-11-29",
+    "commit_target": 4,
     "actual_commit_shas": [
-      "1dcda3c223b076bdb97bacbd0dfadddfadc860f7",
-      "530383122c26806a238635b358b758b13bbb08aa",
-      "d6cb5aa0b66902b91a1e453b0a9e8807ec6d456c",
-      "0c83cadf5ad1f875bbb869f248508d9afc779611",
-      "3389e72344acb37c53605e4fa975e20035276e77"
+      "0c013d1ea4f219e5b4b737a9e7aa032b2f7d30ae",
+      "0eaf6fdbcc63e8105e50d33cd009b72caf83f0c8",
+      "52b81df96046b66f37055052386348277e82cd84",
+      "42ef71ced5adf20fe854f21a55d6c88276c9d006"
     ],
-    "planned_daily_goal": "Strict axe evidence normalization and conservative finding lifecycle matching while viewer publication awaits approval"
-  }
+    "planned_daily_goal": "Portable versioned axe packets with browser-safe raw evidence verification and development CLI"
+  },
+  "pr_triage": [
+    {
+      "number": 12,
+      "head": "7c5a0a36736c73be6edeaf9571735d3e8fe6c7af",
+      "state": "open",
+      "ci": "action_required",
+      "run_id": 45014582165,
+      "decision": "hold: no implementation; false M1 claim and conditional error assertions"
+    },
+    {
+      "number": 16,
+      "state": "closed",
+      "decision": "superseded by PR18, not merged"
+    },
+    {
+      "number": 17,
+      "head": "68494a6c22a108191f2800a14e9fe702bc46a0e9",
+      "state": "open",
+      "ci": "success",
+      "run_id": 46270734201,
+      "decision": "defer: patch reviewed; unused dependency, no delivery blocker or current required behavior"
+    },
+    {
+      "number": 18,
+      "head": "9df3e4cda3453dc245954531398ea9ffb9c82176",
+      "state": "open",
+      "ci": "failure",
+      "run_id": 46270858843,
+      "decision": "hold: npm ci failed; proposed TypeScript7 incompatible with typescript-eslint peer <6.1.0"
+    }
+  ]
 }
