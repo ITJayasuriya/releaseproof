@@ -552,3 +552,29 @@ packet/CLI/viewer, JPEG and combined evidence/scenario workflows, then review
 persistence/export, independent CI/baseline integration, packed CLI/publisher,
 hardening, actual feedback and release gates. Final checkpoint remains dirty to
 record exact final commit without padding history. Writer lock released on exit.
+
+## 1 December — evening recovery triage
+
+At 2026-12-01T16:08:17.320864+00:00, reconciled checkpoint against actual Git history: all three
+local daily units already committed (b13817a, c92ef1b, b17fdb0), source head
+unchanged. No writer lock was present. Bounded checkpoint lock acquired/released.
+GitHub connector confirms PR12/17/18 heads and CI remain unchanged at the
+recorded action_required/success/failure runs; no necessary merge-ready PR.
+No duplicate implementation, target reroll, new commits, tests or deployment.
+Prior 138 tests/check/build and 18 local browser journeys remain historical
+evidence; exact-head Linux CI is still unrun. Publication approval blocker is
+unchanged and was not retried. Daily local work complete; state remains
+blocked_other because integration is unfinished. Next: direct owner approval
+for branch push/PR, then Linux CI/protected merge/deploy. Next primary local
+unit remains screenshot packet/CLI/viewer, JPEG and combined evidence.
+January 5 deadline and remaining v1 scope above are unchanged.
+
+## 2 December — binary packet output
+
+Daily target selected once: two coherent commits. Shared atomic packet writer now
+accepts content-addressed JSON/PNG asset names, rejects traversal and unsupported
+extensions before creating output, and preserves exact binary bytes. Lab/axe
+builders retain their existing `.json` asset layout. All 143 tests passed;
+checkpoint formatting corrected before check. No UI/dependency/workflow change.
+Next: screenshot packet builder/CLI with mask-aware comparison and portable assets.
+Prior branch publication auto-review blocker remains; no push retry or bypass.

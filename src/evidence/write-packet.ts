@@ -48,6 +48,12 @@ export async function writePacket(
   json: string,
   assets: ReadonlyMap<string, Uint8Array>,
 ) {
+  for (const name of assets.keys()) {
+    if (!/^[a-f0-9]{64}\.(json|png)$/.test(name))
+      throw new Error(
+        "Asset name must be a SHA-256 with a supported extension",
+      );
+  }
   const total =
     Buffer.byteLength(json) +
     [...assets.values()].reduce((sum, bytes) => sum + bytes.length, 0);
@@ -70,8 +76,8 @@ export async function writePacket(
     }
     staging = await mkdtemp(`${output}.staging-`);
     await mkdir(resolve(staging, "assets"));
-    for (const [hash, bytes] of assets)
-      await writeFile(resolve(staging, "assets", `${hash}.json`), bytes, {
+    for (const [name, bytes] of assets)
+      await writeFile(resolve(staging, "assets", name), bytes, {
         flag: "wx",
       });
     await writeFile(resolve(staging, "packet.json"), json, { flag: "wx" });

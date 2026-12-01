@@ -1,42 +1,30 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-01",
-  "state": "blocked_other",
-  "planned_daily_goal": "Strict screenshot collection contract and safe bounded PNG evidence loading",
-  "commit_target": 3,
-  "completed_unit_ids": [
-    "screenshot-contract",
-    "bounded-png-collection",
-    "masked-screenshot-comparison"
-  ],
-  "actual_commit_shas": [
-    "b13817a256a67ede770790482775922535cd1780",
-    "c92ef1bb1d8083be45b5e3287dcf2f0e57943e52"
-  ],
+  "local_date": "2026-12-02",
+  "state": "in_progress",
+  "planned_daily_goal": "Portable screenshot packet and CLI with bounded assets and provenance",
+  "commit_target": 2,
+  "completed_unit_ids": ["binary-packet-writer"],
+  "actual_commit_shas": [],
   "branch": "build/lab-viewer",
   "open_pr": null,
-  "last_tested_sha": "0867665433eb2a51882a6fad4ad985a572401900",
+  "last_tested_sha": "b17fdb06ffb681aeb52c41716850cc789360ffed",
   "actual_test_results": [
-    "npm run check passed",
-    "138 unit/filesystem/subprocess tests passed",
-    "npm run build passed; entry JS 103.44 kB gzip",
-    "18 local Chromium/WebKit journeys passed after approved localhost retry",
-    "Live Chromium setup marker verified unchanged; no deployment",
-    "Local Firefox, exact-head Linux CI, manual assistive technology and large-workload performance unrun"
+    "143 unit/filesystem/subprocess tests passed; initial check found checkpoint formatting only, correcting before commit"
   ],
-  "next_action": "Commit mask-aware comparison and weekly audit; owner approval for existing branch push/PR, exact-head Linux CI, protected merge/deploy. Next local unit screenshot packet/CLI/viewer and JPEG",
-  "dirty_files": ["docs/RUN-STATE.json"],
+  "next_action": "Commit binary asset writer after check, then implement hash-bound screenshot packet and CLI",
+  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Prior auto-review rejection of branch push/PR remains binding pending direct owner approval; not retried or bypassed",
-  "updated_at": "2026-12-01T11:13:45.084052+00:00",
+  "updated_at": "2026-12-01T20:47:56.319631+00:00",
   "previous_day": {
-    "local_date": "2026-11-30",
+    "local_date": "2026-12-01",
     "commit_target": 3,
     "actual_commit_shas": [
-      "12bedc9110a457cb472f4b8fc2df1ac452b2f0de",
-      "4d48063b48bdff54ac0fb81a7680f890754e1b14",
-      "0867665433eb2a51882a6fad4ad985a572401900"
+      "b13817a256a67ede770790482775922535cd1780",
+      "c92ef1bb1d8083be45b5e3287dcf2f0e57943e52",
+      "b17fdb06ffb681aeb52c41716850cc789360ffed"
     ],
-    "planned_daily_goal": "Verified standalone axe packet import and accessible finding lifecycle viewer"
+    "planned_daily_goal": "Strict screenshot collection contract and safe bounded PNG evidence loading"
   },
   "pr_triage": [
     {
@@ -68,5 +56,9 @@
       "run_id": 46270858843,
       "decision": "hold: npm ci failed; proposed TypeScript7 incompatible with typescript-eslint peer <6.1.0"
     }
-  ]
+  ],
+  "recovery_triage": {
+    "checked_at": "2026-12-01T16:08:17.320864+00:00",
+    "result": "Local daily units already complete; PR12/17/18 heads/checks unchanged; no necessary merge-ready PR. No duplicate implementation, target reroll, tests, commits or deployment. Prior publication approval blocker retained."
+  }
 }

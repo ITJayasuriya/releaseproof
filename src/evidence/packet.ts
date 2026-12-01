@@ -44,9 +44,12 @@ export async function buildLabPacket(
   const packetId = createHash("sha256").update(json).digest("hex");
   const assets = new Map<string, Buffer>();
   for (const collection of [baseline, candidate]) {
-    assets.set(collection.collectionSha256, collection.collectionBytes);
+    assets.set(
+      `${collection.collectionSha256}.json`,
+      collection.collectionBytes,
+    );
     for (const report of collection.reports)
-      assets.set(report.sha256, report.bytes);
+      assets.set(`${report.sha256}.json`, report.bytes);
   }
   await writePacket(output, json, assets);
   return {
