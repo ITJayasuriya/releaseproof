@@ -499,3 +499,18 @@ Final check/build passed after sample byte refresh. Live Chromium inspection con
 the unchanged setup page at https://isuru-releaseproof.pages.dev; no deployment.
 Three meaningful commits fulfill the retained target; publication remains blocked
 and this is not recorded as an integrated completed delivery day.
+
+Final tested source revision: `0867665433eb2a51882a6fad4ad985a572401900`. Commits: `12bedc9`,
+`4d48063`, `0867665`. Check, 122 tests, build and 18 browser journeys passed
+on its source content; no code changed afterward. Exact-head handoff documentation
+remains local for the next meaningful commit. Writer lock released on exit.
+
+## 1 December — screenshot evidence foundation
+
+Daily target selected once: three coherent commits. Strict version-1 screenshot
+collection schema now requires revision/scenario/environment, pinned Playwright
+capture settings, fonts fingerprint, image hash/dimensions and explicit reasoned
+masks. Runtime rejects oversized images, duplicate masks and out-of-bounds masks;
+structural JSON Schema is exported with a parity test. Two focused tests passed.
+No screenshot packet, CLI or viewer support is claimed yet. Next: safe binary
+loading and bounded PNG decode, then conservative mask-aware comparison.

@@ -1,21 +1,14 @@
 {
   "schema_version": 1,
-  "local_date": "2026-11-30",
-  "state": "blocked_other",
-  "planned_daily_goal": "Verified standalone axe packet import and accessible finding lifecycle viewer",
+  "local_date": "2026-12-01",
+  "state": "in_progress",
+  "planned_daily_goal": "Strict screenshot collection contract and safe bounded PNG evidence loading",
   "commit_target": 3,
-  "completed_unit_ids": [
-    "axe-picker-dispatch",
-    "axe-lifecycle-viewer",
-    "bundled-axe-sample"
-  ],
-  "actual_commit_shas": [
-    "12bedc9110a457cb472f4b8fc2df1ac452b2f0de",
-    "4d48063b48bdff54ac0fb81a7680f890754e1b14"
-  ],
+  "completed_unit_ids": ["screenshot-contract"],
+  "actual_commit_shas": [],
   "branch": "build/lab-viewer",
   "open_pr": null,
-  "last_tested_sha": null,
+  "last_tested_sha": "0867665433eb2a51882a6fad4ad985a572401900",
   "actual_test_results": [
     "npm run check passed",
     "122 unit/filesystem/subprocess tests passed",
@@ -25,20 +18,19 @@
     "Live setup page verified unchanged in Chromium; no deployment",
     "Local Firefox, required Linux CI, manual assistive technology and large-packet performance unrun"
   ],
-  "next_action": "Owner approval for existing branch push/PR, then exact-head Linux CI, protected merge/deploy; next independent unit combined evidence manifest and screenshot boundary",
-  "dirty_files": ["docs/RUN-STATE.json"],
+  "next_action": "Commit strict screenshot contract, then share bounded binary file reader and implement PNG preflight",
+  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Prior auto-review rejection of branch push/PR remains binding pending direct owner approval; not retried or bypassed",
-  "updated_at": "2026-11-30T14:14:53.768840+00:00",
+  "updated_at": "2026-12-01T11:07:51.225663+00:00",
   "previous_day": {
-    "local_date": "2026-11-29",
-    "commit_target": 4,
+    "local_date": "2026-11-30",
+    "commit_target": 3,
     "actual_commit_shas": [
-      "0c013d1ea4f219e5b4b737a9e7aa032b2f7d30ae",
-      "0eaf6fdbcc63e8105e50d33cd009b72caf83f0c8",
-      "52b81df96046b66f37055052386348277e82cd84",
-      "42ef71ced5adf20fe854f21a55d6c88276c9d006"
+      "12bedc9110a457cb472f4b8fc2df1ac452b2f0de",
+      "4d48063b48bdff54ac0fb81a7680f890754e1b14",
+      "0867665433eb2a51882a6fad4ad985a572401900"
     ],
-    "planned_daily_goal": "Portable versioned axe packets with browser-safe raw evidence verification and development CLI"
+    "planned_daily_goal": "Verified standalone axe packet import and accessible finding lifecycle viewer"
   },
   "pr_triage": [
     {
