@@ -92,3 +92,21 @@ it("caps inflated scanlines before decoder allocation and rejects animation chun
     /chunk or animation/,
   );
 });
+it("compares two loaded PNG collections while preserving original evidence", async () => {
+  const { compareScreenshots } = await import("./compare-screenshots");
+  const before = await load();
+  const changed = new PNG({ width: 4, height: 4 });
+  changed.data.fill(255);
+  changed.data.set([0, 0, 0, 255], 4);
+  bytes = PNG.sync.write(changed);
+  await writeFile(join(root, "image.png"), bytes);
+  manifest.image.sha256 = createHash("sha256").update(bytes).digest("hex");
+  manifest.context.revision = "d".repeat(40);
+  const after = await load();
+  expect(compareScreenshots(before, after)).toMatchObject({
+    status: "compared",
+    changedPixels: 1,
+    comparedPixels: 15,
+  });
+  expect(PNG.sync.read(before.bytes).data).toEqual(Buffer.alloc(64, 255));
+});

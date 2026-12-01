@@ -523,3 +523,32 @@ remain explicitly unsupported, not silently normalized. Preflight blocks animati
 chunk abuse, decompression overrun and dimension bombs before pngjs decode.
 Fifteen focused filesystem/contract/image tests and check passed before the final
 inflation/animation regression was added. Next: full tests and visual comparison.
+
+Screenshot comparison now uses pixelmatch 8.0.0 with recorded threshold/AA
+settings, a union mask bitmap, unmasked pixel denominator and visible violet
+mask regions in the diff. Fully masked images are incomplete; scenario,
+environment, capture, dimensions and mask mismatches withhold ratios. Original
+images remain intact. This is domain logic, not yet a screenshot CLI/viewer.
+Check, 138 unit/filesystem/subprocess tests and build passed; all 18 existing
+Chromium/WebKit browser journeys passed after approved localhost sandbox retry.
+Local Firefox and required exact-head Linux CI remain unrun. Initial JS remains
+103.44 kB gzip; no large-packet performance measurement claimed. Live Chromium
+inspection confirmed unchanged setup page; no deployment or npm publication.
+
+Day-seven whole-project Ponytail/Thermo-Nuclear self-review and pace assessment:
+[QUALITY-AUDIT-2026-12-01.md](QUALITY-AUDIT-2026-12-01.md). Resolved canonical
+reader duplication, overlapping-mask counts and decoder resource hazards; no
+remaining blocking structural findings in reviewed scope. No independent human
+review claimed. See [SCREENSHOTS.md](SCREENSHOTS.md) for limits and next gates.
+
+PR12/17/18 heads and CI unchanged: action_required/success/failure respectively.
+PR12 lacks implementation, PR18 TypeScript 7 violates linter peer bounds; unused
+router PR17 remains deferred. Prior automatic approval rejection still blocks
+pushing this implementation branch and opening its PR pending direct owner
+approval; no retry or bypass. Integration buffer lost since November 27; January
+5 deadline unchanged. Local daily units complete, integrated alpha/v1 incomplete.
+Next: approved publication, Linux CI/protected merge/deploy; local screenshot
+packet/CLI/viewer, JPEG and combined evidence/scenario workflows, then review
+persistence/export, independent CI/baseline integration, packed CLI/publisher,
+hardening, actual feedback and release gates. Final checkpoint remains dirty to
+record exact final commit without padding history. Writer lock released on exit.
