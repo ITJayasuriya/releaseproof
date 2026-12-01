@@ -1,3 +1,4 @@
+import { buildScreenshotPacket } from "../evidence/screenshot-packet.ts";
 import { buildAxePacket } from "../evidence/build-axe-packet.ts";
 import { parseArgs } from "node:util";
 import { buildLabPacket } from "../evidence/packet.ts";
@@ -15,13 +16,15 @@ try {
   });
   if (
     positionals.length !== 1 ||
-    !["build", "build-axe", "compare-axe"].includes(positionals[0]!) ||
+    !["build", "build-axe", "build-screenshots", "compare-axe"].includes(
+      positionals[0]!,
+    ) ||
     !values.baseline ||
     !values.candidate ||
     (positionals[0] === "compare-axe" ? values.out !== undefined : !values.out)
   ) {
     throw new Error(
-      "Usage: npm run cli -- build --baseline <dir> --candidate <dir> --out <new-dir>; or build-axe --baseline <dir> --candidate <dir> --out <new-dir>; or compare-axe --baseline <dir> --candidate <dir>",
+      "Usage: npm run cli -- build --baseline <dir> --candidate <dir> --out <new-dir>; or build-axe --baseline <dir> --candidate <dir> --out <new-dir>; or build-screenshots --baseline <dir> --candidate <dir> --out <new-dir>; or compare-axe --baseline <dir> --candidate <dir>",
     );
   }
   let result;
@@ -33,6 +36,12 @@ try {
     );
   } else if (positionals[0] === "build-axe") {
     result = await buildAxePacket(
+      values.baseline,
+      values.candidate,
+      values.out!,
+    );
+  } else if (positionals[0] === "build-screenshots") {
+    result = await buildScreenshotPacket(
       values.baseline,
       values.candidate,
       values.out!,

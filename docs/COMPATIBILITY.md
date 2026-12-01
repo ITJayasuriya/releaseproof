@@ -1,14 +1,15 @@
 # Evidence compatibility and lab comparison policy
 
-28 November 2026. These are internal alpha contracts, not a released CLI API.
+2 December 2026. These are internal alpha contracts, not a released CLI API.
 
-| Input                             | Accepted today                                                                    | Rejection / missing behavior                                                                                 |
-| --------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Normalized lab run                | schemaVersion 1; `schemas/lab-run-v1.json` plus runtime validation                | Unknown fields/versions, duplicate sample source IDs, invalid provenance or negative/non-finite metrics fail |
-| Lighthouse JSON                   | Exactly 13.6.0; numeric LCP, CLS and TBT audit subset                             | Other versions, wrong units, malformed numeric audits, runtime failures and JSON above 20 MiB fail           |
-| axe-core JSON                     | Exactly 4.14.1; bounded four-group observation subset and local `compare-axe` CLI | Other versions, missing groups, execution errors and ambiguous results fail; [axe guide](AXE.md)             |
-| Lab packets                       | Internal `releaseproof-lab` schemaVersion 1, hash-verified local import           | Unsupported or forged packet evidence fails; see [viewer guide](VIEWER.md)                                   |
-| Screenshots / combined axe viewer | Not implemented                                                                   | No supported reader; do not treat absent evidence as a pass                                                  |
+| Input                            | Accepted today                                                                                                            | Rejection / missing behavior                                                                                 |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Normalized lab run               | schemaVersion 1; `schemas/lab-run-v1.json` plus runtime validation                                                        | Unknown fields/versions, duplicate sample source IDs, invalid provenance or negative/non-finite metrics fail |
+| Lighthouse JSON                  | Exactly 13.6.0; numeric LCP, CLS and TBT audit subset                                                                     | Other versions, wrong units, malformed numeric audits, runtime failures and JSON above 20 MiB fail           |
+| axe-core JSON                    | Exactly 4.14.1; bounded four-group observation subset and local `compare-axe` CLI                                         | Other versions, missing groups, execution errors and ambiguous results fail; [axe guide](AXE.md)             |
+| Lab packets                      | Internal `releaseproof-lab` schemaVersion 1, hash-verified local import                                                   | Unsupported or forged packet evidence fails; see [viewer guide](VIEWER.md)                                   |
+| Screenshot collections / packets | Static non-interlaced 8-bit RGB/RGBA PNG; Playwright 1.65.1 declarations; `build-screenshots` and local Node verification | JPEG and browser screenshot import unsupported; [screenshot guide](SCREENSHOTS.md)                           |
+| Axe packets / viewer             | Internal `releaseproof-axe` version 1; verified local import and lifecycle inspection                                     | No combined lab/axe/screenshot packet yet; [axe guide](AXE.md)                                               |
 
 The adapter takes a JSON string; callers must bound file reads before loading it.
 It also checks UTF-8 size before parsing. Standard Lighthouse metadata and other

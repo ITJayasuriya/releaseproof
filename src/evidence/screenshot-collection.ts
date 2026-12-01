@@ -7,6 +7,12 @@ import { readScreenshotPng } from "./screenshot-image.ts";
 export async function loadScreenshotCollection(directory: string) {
   const read = await localByteReader(directory);
   const collectionBytes = await read("screenshot-collection.json");
+  const manifest = parseScreenshotCollection(collectionBytes);
+  const bytes = await read(manifest.image.path);
+  return decodeScreenshotCollection(collectionBytes, bytes);
+}
+
+export function parseScreenshotCollection(collectionBytes: Uint8Array) {
   const parsed = screenshotCollectionSchema.safeParse(
     parseJson(collectionBytes),
   );
@@ -18,7 +24,14 @@ export async function loadScreenshotCollection(directory: string) {
     manifest.context.capture.toolVersion
   )
     throw new Error("Screenshot tool version differs from environment");
-  const bytes = await read(manifest.image.path);
+  return manifest;
+}
+
+export function decodeScreenshotCollection(
+  collectionBytes: Buffer,
+  bytes: Buffer,
+) {
+  const manifest = parseScreenshotCollection(collectionBytes);
   const sha256 = createHash("sha256").update(bytes).digest("hex");
   if (sha256 !== manifest.image.sha256)
     throw new Error("Screenshot SHA-256 mismatch");

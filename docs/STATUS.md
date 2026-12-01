@@ -578,3 +578,46 @@ builders retain their existing `.json` asset layout. All 143 tests passed;
 checkpoint formatting corrected before check. No UI/dependency/workflow change.
 Next: screenshot packet builder/CLI with mask-aware comparison and portable assets.
 Prior branch publication auto-review blocker remains; no push retry or bypass.
+
+## 2 December — portable screenshot packets
+
+Second daily unit adds `build-screenshots`, strict versioned packet/JSON Schema,
+content-addressed original PNG/manifests and generated mask-visible diff PNG.
+Local Node verification works after deleting both input directories, checks every
+referenced hash and manifest/image binding, and recomputes the exact derived diff.
+Mismatched evidence and fully masked inputs retain explicit states with no ratio
+or diff. CLI stdout contains counts/config/masks, not a serialized binary buffer.
+Unknown fields/versions, tampering, missing assets, unsafe output and malformed
+input fail explicitly without raw-payload error disclosure or partial output.
+
+Check and 159 unit/filesystem/subprocess tests passed on the working source after
+`372c2b5`; production build passed (entry JS unchanged 103.44 kB gzip). Existing
+18 Chromium/WebKit journeys passed after approved retry for sandbox localhost /
+Chromium process restrictions. These cover lab/axe, not screenshot viewer support.
+Live Chromium screenshot inspected: public setup marker unchanged; no deployment.
+Local Firefox, exact-head Linux CI, manual AT and large-workload performance unrun.
+One initial regression expected the wrong bounded JSON error text; corrected the
+assertion to the canonical parser diagnostic, then all tests passed.
+
+Ponytail/Thermo-Nuclear self-review reused the canonical atomic writer, bounded
+reader, collection parser/decoder and comparison engine. Review fixed per-file
+output bounds (a derived PNG can exceed input size) and cached repeated hash reads
+so deduplicated packets are charged once. No new dependency, UI, workflow or
+adapter framework. Structural self-review found no remaining blocking findings;
+no independent approval, pilot feedback or release-safety claim made.
+
+Two meaningful local commits satisfy today's retained target of two; final exact
+SHA is recorded in RUN-STATE after commit. PR12/17/18 and exact-head CI remain
+unchanged: action_required / success / failure respectively. PR12 still lacks
+implementation, PR18 has the TypeScript7 peer conflict, PR17 is unused and deferred.
+No merge-ready necessary PR; no push/PR retry of the prior automatic rejection.
+Direct owner approval to push build/lab-viewer and open its full-scope PR is still
+needed, then required Linux CI, protected merge and checked deployment. Integration
+has been delayed since Nov27 (five calendar dates by Dec2); no quota loss or new
+schedule. Jan5 deadline remains, v1 is incomplete; local progress is not deployed.
+
+Next critical path: browser screenshot validation/import and accessible inspection,
+JPEG, combined scenario evidence; then local annotations/persistence/JSON-Markdown
+export, independent safe CI/baseline lifecycle and dogfood without sibling edits,
+packed CLI/trusted publisher, security/performance/a11y hardening, honest pilot
+feedback and release gates. No mandatory scope removed to match commit counts.

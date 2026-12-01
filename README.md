@@ -28,4 +28,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Report defects with synthetic data only.
 
 The static [lab viewer alpha](docs/VIEWER.md) now opens a synthetic example or a
 local CLI packet, verifies raw evidence and exposes metric/raw sample comparisons.
-Axe observations, screenshots, annotations and release packaging remain unfinished.
+The [axe viewer](docs/AXE.md) supports local finding lifecycle inspection.
+[Screenshot packets](docs/SCREENSHOTS.md) now build through the development CLI,
+but screenshot viewing, combined evidence, annotations and release packaging remain
+unfinished.

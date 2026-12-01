@@ -37,3 +37,15 @@ it.each([
   ).rejects.toThrow("Asset name");
   expect(await readdir(root)).toEqual([]);
 });
+it("rejects oversized binary output before acquiring a lock", async () => {
+  await expect(
+    writePacket(
+      join(root, "out"),
+      "{}",
+      new Map([
+        [`${"a".repeat(64)}.png`, new Uint8Array(20 * 1024 * 1024 + 1)],
+      ]),
+    ),
+  ).rejects.toThrow("20 MiB");
+  expect(await readdir(root)).toEqual([]);
+});

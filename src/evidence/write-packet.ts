@@ -15,7 +15,7 @@ import {
   resolve,
   sep,
 } from "node:path";
-import { COLLECTION_LIMIT } from "./local-files.ts";
+import { COLLECTION_LIMIT, JSON_LIMIT } from "./local-files.ts";
 function contains(root: string, path: string) {
   const rel = relative(root, path);
   return (
@@ -48,7 +48,11 @@ export async function writePacket(
   json: string,
   assets: ReadonlyMap<string, Uint8Array>,
 ) {
-  for (const name of assets.keys()) {
+  if (Buffer.byteLength(json) > JSON_LIMIT)
+    throw new Error("Packet manifest exceeds 20 MiB limit");
+  for (const [name, bytes] of assets) {
+    if (bytes.byteLength > JSON_LIMIT)
+      throw new Error("Packet asset exceeds 20 MiB limit");
     if (!/^[a-f0-9]{64}\.(json|png)$/.test(name))
       throw new Error(
         "Asset name must be a SHA-256 with a supported extension",
