@@ -514,3 +514,12 @@ masks. Runtime rejects oversized images, duplicate masks and out-of-bounds masks
 structural JSON Schema is exported with a parity test. Two focused tests passed.
 No screenshot packet, CLI or viewer support is claimed yet. Next: safe binary
 loading and bounded PNG decode, then conservative mask-aware comparison.
+
+Shared bounded byte loading now serves JSON and image inputs through the existing
+path/symlink/regular-file and cumulative-budget checks. Screenshot loading checks
+hashes and declared dimensions before bounded PNG decode. Only non-interlaced
+8-bit RGB/RGBA PNG is supported by this first boundary; JPEG and other PNG modes
+remain explicitly unsupported, not silently normalized. Preflight blocks animation,
+chunk abuse, decompression overrun and dimension bombs before pngjs decode.
+Fifteen focused filesystem/contract/image tests and check passed before the final
+inflation/animation regression was added. Next: full tests and visual comparison.

@@ -6,7 +6,7 @@ import { JSON_LIMIT, COLLECTION_LIMIT, assertJsonDepth } from "./json.ts";
 export { JSON_LIMIT, COLLECTION_LIMIT, assertJsonDepth } from "./json.ts";
 
 // One reader owns a collection's cumulative budget; inputs are never discovered.
-export async function localJsonReader(directory: string) {
+export async function localByteReader(directory: string) {
   const root = await realpath(directory);
   let total = 0;
   return async (name: string) => {
@@ -54,11 +54,20 @@ export async function localJsonReader(directory: string) {
         chunks.push(chunk.subarray(0, bytesRead));
       }
       const bytes = Buffer.concat(chunks);
-      const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
-      assertJsonDepth(text);
-      return { bytes, text };
+      return bytes;
     } finally {
       await handle.close();
     }
+  };
+}
+
+// JSON and image inputs share the same path checks and cumulative byte budget.
+export async function localJsonReader(directory: string) {
+  const read = await localByteReader(directory);
+  return async (name: string) => {
+    const bytes = await read(name);
+    const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    assertJsonDepth(text);
+    return { bytes, text };
   };
 }
