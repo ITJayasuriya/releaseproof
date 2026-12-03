@@ -27,7 +27,7 @@ export const screenshotCollectionSchema = z
     image: z.strictObject({
       path: z.string().min(1).max(1024),
       sha256: sha256Schema,
-      format: z.literal("png"),
+      format: z.enum(["png", "jpeg"]),
       width: z.number().int().positive().max(16384),
       height: z.number().int().positive().max(16384),
     }),

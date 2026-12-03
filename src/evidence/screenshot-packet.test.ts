@@ -11,6 +11,7 @@ import {
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import jpeg from "jpeg-js";
 import { PNG } from "pngjs";
 import { beforeEach, afterEach, it, expect } from "vitest";
 import { screenshotManifest } from "../../fixtures/screenshot";
@@ -191,4 +192,53 @@ it("exports the versioned structural packet contract without drift", async () =>
   expect(
     JSON.parse(await readFile("schemas/screenshot-packet-v1.json", "utf8")),
   ).toEqual(z.toJSONSchema(screenshotPacketSchema));
+});
+
+it("roundtrips JPEG originals through the real CLI after source deletion", async () => {
+  for (const dir of [baseline, candidate]) {
+    const image = PNG.sync.read(await readFile(join(dir, "image.png")));
+    const bytes = jpeg.encode(image, 90).data;
+    const path = join(dir, "screenshot-collection.json");
+    const manifest = JSON.parse(await readFile(path, "utf8"));
+    manifest.image = {
+      ...manifest.image,
+      format: "jpeg",
+      path: "capture.jpg",
+      sha256: hash(bytes),
+    };
+    await writeFile(join(dir, "capture.jpg"), bytes);
+    await writeFile(path, JSON.stringify(manifest));
+  }
+  const result = await promisify(execFile)(process.execPath, [
+    new URL("../cli/main.ts", import.meta.url).pathname,
+    "build-screenshots",
+    "--baseline",
+    baseline,
+    "--candidate",
+    candidate,
+    "--out",
+    output,
+  ]);
+  await rm(baseline, { recursive: true });
+  await rm(candidate, { recursive: true });
+  const verified = await verifyScreenshotPacket(output);
+  expect(verified.packetId).toBe(JSON.parse(result.stdout).packetId);
+  expect(verified.comparison.status).toBe("compared");
+  expect(await readdir(join(output, "assets"))).toContain(
+    `${verified.packet.baseline.imageSha256}.jpeg`,
+  );
+  await writeFile(
+    join(output, `assets/${verified.packet.baseline.imageSha256}.jpeg`),
+    "corrupt",
+  );
+  await expect(verifyScreenshotPacket(output)).rejects.toThrow(/SHA-256/);
+});
+it("rejects format lies rather than sniffing a different decoder", async () => {
+  await changeCandidate((m) => {
+    m.image.format = "jpeg";
+  });
+  await expect(
+    buildScreenshotPacket(baseline, candidate, output),
+  ).rejects.toThrow(/JPEG/);
+  expect(await readdir(root)).toEqual(["baseline", "candidate"]);
 });

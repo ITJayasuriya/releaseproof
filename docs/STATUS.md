@@ -648,3 +648,11 @@ bounds and 256 MiB decoder-accounted allocation cap. Single baseline scan,
 Four boundary tests pass; no new dependency. Next: manifest/packet integration.
 PR12/17/18 heads and checks unchanged (action_required/success/failure);
 none needs merging. Existing publication approval blocker retained.
+
+JPEG now participates in the strict collection contract and portable CLI packets.
+Original JPEG bytes use generated `.jpeg` names; diff remains PNG. Verification
+chooses the decoder from the validated raw manifest, preserving hash and dimension
+binding. CLI roundtrip survives source deletion; tampering and format lies fail.
+165 tests and build pass. Initial integration test caught the writer's PNG-only
+allowlist; the shared allowlist now permits JPEG without relaxing safe names.
+Next: encoding mismatch state and actual browser JPEG capture verification.

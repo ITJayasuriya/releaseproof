@@ -3,6 +3,7 @@ import { PNG } from "pngjs";
 import {
   loadScreenshotCollection,
   decodeScreenshotCollection,
+  parseScreenshotCollection,
 } from "./screenshot-collection.ts";
 import { screenshotPacketSchema } from "./screenshot-packet-schema.ts";
 import { compareScreenshots } from "./compare-screenshots.ts";
@@ -59,7 +60,10 @@ export async function buildScreenshotPacket(
       `${hash(collection.collectionBytes)}.json`,
       collection.collectionBytes,
     );
-    assets.set(`${collection.sha256}.png`, collection.bytes);
+    assets.set(
+      `${collection.sha256}.${collection.manifest.image.format}`,
+      collection.bytes,
+    );
   }
   if (diff) assets.set(`${hash(diff)}.png`, diff);
   const json = JSON.stringify(packet, null, 2) + "\n";
@@ -73,7 +77,7 @@ export async function verifyScreenshotPacket(directory: string) {
   const bytes = await read("packet.json");
   const packet = screenshotPacketSchema.parse(parseJson(bytes));
   const cache = new Map<string, Buffer>();
-  async function asset(sha256: string, extension: "json" | "png") {
+  async function asset(sha256: string, extension: "json" | "png" | "jpeg") {
     const name = `assets/${sha256}.${extension}`;
     const cached = cache.get(name);
     if (cached) return cached;
@@ -84,9 +88,11 @@ export async function verifyScreenshotPacket(directory: string) {
     return value;
   }
   async function side(reference: typeof packet.baseline) {
+    const collectionBytes = await asset(reference.collectionSha256, "json");
+    const manifest = parseScreenshotCollection(collectionBytes);
     return decodeScreenshotCollection(
-      await asset(reference.collectionSha256, "json"),
-      await asset(reference.imageSha256, "png"),
+      collectionBytes,
+      await asset(reference.imageSha256, manifest.image.format),
     );
   }
   const baseline = await side(packet.baseline);

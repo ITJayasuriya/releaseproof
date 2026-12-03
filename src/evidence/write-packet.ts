@@ -53,7 +53,7 @@ export async function writePacket(
   for (const [name, bytes] of assets) {
     if (bytes.byteLength > JSON_LIMIT)
       throw new Error("Packet asset exceeds 20 MiB limit");
-    if (!/^[a-f0-9]{64}\.(json|png)$/.test(name))
+    if (!/^[a-f0-9]{64}\.(json|png|jpeg)$/.test(name))
       throw new Error(
         "Asset name must be a SHA-256 with a supported extension",
       );

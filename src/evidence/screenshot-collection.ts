@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { localByteReader } from "./local-files.ts";
 import { parseJson } from "./json.ts";
 import { screenshotCollectionSchema } from "./screenshot-schema.ts";
+import { readScreenshotJpeg } from "./screenshot-jpeg.ts";
 import { readScreenshotPng } from "./screenshot-image.ts";
 
 export async function loadScreenshotCollection(directory: string) {
@@ -35,7 +36,10 @@ export function decodeScreenshotCollection(
   const sha256 = createHash("sha256").update(bytes).digest("hex");
   if (sha256 !== manifest.image.sha256)
     throw new Error("Screenshot SHA-256 mismatch");
-  const image = readScreenshotPng(bytes, manifest.image);
+  const image =
+    manifest.image.format === "png"
+      ? readScreenshotPng(bytes, manifest.image)
+      : readScreenshotJpeg(bytes, manifest.image);
   return {
     manifest,
     bytes,

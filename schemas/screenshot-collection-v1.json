@@ -118,7 +118,7 @@
       "properties": {
         "path": { "type": "string", "minLength": 1, "maxLength": 1024 },
         "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
-        "format": { "type": "string", "const": "png" },
+        "format": { "type": "string", "enum": ["png", "jpeg"] },
         "width": { "type": "integer", "exclusiveMinimum": 0, "maximum": 16384 },
         "height": { "type": "integer", "exclusiveMinimum": 0, "maximum": 16384 }
       },
