@@ -621,3 +621,30 @@ JPEG, combined scenario evidence; then local annotations/persistence/JSON-Markdo
 export, independent safe CI/baseline lifecycle and dogfood without sibling edits,
 packed CLI/trusted publisher, security/performance/a11y hardening, honest pilot
 feedback and release gates. No mandatory scope removed to match commit counts.
+
+## 2 December — recovery triage
+
+At 2026-12-02T16:16:40.915356+00:00, reconciled retained target two and commits `372c2b5` /
+`9bef9d7` against actual Git history. Both local units are already complete;
+no duplicate implementation, tests, commits, target reroll or deployment.
+No prior writer lock present; checkpoint lock acquired and released.
+GitHub connector confirms PR12/17/18 heads and exact-head CI runs unchanged:
+action_required / success / failure. No necessary merge-ready PR.
+Prior branch push/PR automatic approval rejection remains unresolved; no retry
+or bypass. State remains blocked_other, not completed_day. Existing 159 tests,
+check/build and 18 local browser passes remain historical evidence; Linux CI
+and screenshot browser workflow remain unverified. Next: direct owner approval
+for publication, exact-head Linux CI/protected merge/checked deployment; next
+primary local unit is screenshot browser import/inspection, JPEG and combined
+evidence. January 5 deadline and all remaining v1 scope stay unchanged.
+Checkpoint/status edits remain intact for the next meaningful commit.
+
+## 3 December — JPEG input implementation
+
+Daily target selected once: four coherent commits. Bounded JPEG decoder added
+using installed jpeg-js, with preallocation frame dimensions, 16 MP/20 MiB input
+bounds and 256 MiB decoder-accounted allocation cap. Single baseline scan,
+8-bit grayscale/RGB only; EXIF/ICC metadata, progressive and CMYK rejected.
+Four boundary tests pass; no new dependency. Next: manifest/packet integration.
+PR12/17/18 heads and checks unchanged (action_required/success/failure);
+none needs merging. Existing publication approval blocker retained.

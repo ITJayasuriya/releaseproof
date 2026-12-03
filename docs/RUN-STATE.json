@@ -1,38 +1,29 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-02",
-  "state": "blocked_other",
-  "planned_daily_goal": "Portable screenshot packet and CLI with bounded assets and provenance",
-  "commit_target": 2,
-  "completed_unit_ids": [
-    "binary-packet-writer",
-    "screenshot-packet-cli-verification"
-  ],
-  "actual_commit_shas": ["372c2b5"],
+  "local_date": "2026-12-03",
+  "state": "in_progress",
+  "planned_daily_goal": "Bounded JPEG screenshot input and portable packet verification",
+  "commit_target": 4,
+  "completed_unit_ids": ["bounded-jpeg-decoder"],
+  "actual_commit_shas": [],
   "branch": "build/lab-viewer",
   "open_pr": null,
-  "last_tested_sha": "b17fdb06ffb681aeb52c41716850cc789360ffed",
+  "last_tested_sha": "9bef9d7531df49effaa101abde44f1c1ff433329",
   "actual_test_results": [
-    "npm run check passed",
-    "159 unit/filesystem/subprocess tests passed",
-    "npm run build passed; entry JS unchanged 103.44 kB gzip",
-    "18 Chromium/WebKit lab/axe journeys passed after approved sandbox retry",
-    "Live Chromium setup marker screenshot inspected; no deployment",
-    "Local Firefox, Linux CI, manual AT and large-workload performance unrun"
+    "4 JPEG boundary tests passed; TypeScript and lint passed; checkpoint formatting corrected before commit"
   ],
-  "next_action": "Commit reviewed screenshot packet/CLI and documentation. Publication requires direct owner approval for build/lab-viewer push and full-scope PR; next local unit browser screenshot verification/import and accessible inspection, JPEG and combined evidence.",
-  "dirty_files": [],
+  "next_action": "Wire JPEG to versioned manifest and packet assets; retain PNG diff output",
+  "dirty_files": ["docs/STATUS.md", "docs/RUN-STATE.json"],
   "blocker": "Prior auto-review rejection of branch push/PR remains binding pending direct owner approval; not retried or bypassed",
-  "updated_at": "2026-12-01T20:51:39.730581+00:00",
+  "updated_at": "2026-12-03T04:51:56.964692+00:00",
   "previous_day": {
-    "local_date": "2026-12-01",
-    "commit_target": 3,
+    "local_date": "2026-12-02",
+    "commit_target": 2,
     "actual_commit_shas": [
-      "b13817a256a67ede770790482775922535cd1780",
-      "c92ef1bb1d8083be45b5e3287dcf2f0e57943e52",
-      "b17fdb06ffb681aeb52c41716850cc789360ffed"
+      "372c2b57eedfbbd591a35abf7e32d8a9384d63d4",
+      "9bef9d7531df49effaa101abde44f1c1ff433329"
     ],
-    "planned_daily_goal": "Strict screenshot collection contract and safe bounded PNG evidence loading"
+    "planned_daily_goal": "Portable screenshot packet and CLI with bounded assets and provenance"
   },
   "pr_triage": [
     {
@@ -66,7 +57,7 @@
     }
   ],
   "recovery_triage": {
-    "checked_at": "2026-12-01T16:08:17.320864+00:00",
-    "result": "Local daily units already complete; PR12/17/18 heads/checks unchanged; no necessary merge-ready PR. No duplicate implementation, target reroll, tests, commits or deployment. Prior publication approval blocker retained."
+    "checked_at": "2026-12-02T16:16:40.915356+00:00",
+    "result": "Both Dec2 local units already committed; PR12/17/18 heads and exact-head runs unchanged (action_required/success/failure). No necessary merge-ready PR. No duplicate implementation, target reroll, tests, commits or deployment. Prior publication approval blocker retained. GitHub connector used after sandbox gh network failure."
   }
 }
