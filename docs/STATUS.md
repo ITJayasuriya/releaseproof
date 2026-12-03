@@ -1,6 +1,6 @@
 # Status
 
-30 November 2026 — lab and axe viewers plus portable development packets implemented locally.
+3 December 2026 — lab/axe viewers and PNG/JPEG screenshot CLI packets implemented locally.
 Publication remains blocked; alpha integration and v1 unfinished.
 
 ## Delivered
@@ -662,3 +662,42 @@ without ratio/diff. This prevents lossy encoding artifacts from being presented 
 frontend changes. 27 affected comparison/packet tests passed. Matching JPEG quality
 still belongs in the declared environment settings fingerprint; bytes cannot prove
 identical capture settings. Next: actual Chromium/WebKit capture integration.
+
+## 3 December — verified handoff
+
+Four local units delivered: bounded JPEG decoder (`bb2f5be`), portable JPEG packet
+integration (`bfc4881`), mixed-encoding mismatch state (`5e6246b`), and browser-pixel
+integration/compatibility documentation (this commit). Check, 168 tests and build
+passed; 20 Chromium/WebKit journeys passed after approved localhost sandbox retry.
+Initial direct browser JPEG tests exposed ICC metadata rejection in both engines;
+the final regression explicitly normalizes actual PNG capture pixels to profile-free
+JPEG via jpeg-js, and the guide records the direct-capture limitation. Unsupported
+metadata is not silently stripped by the product. Local Firefox/Linux CI, manual
+AT and large-workload performance remain unrun. Entry JS remains 103.44 kB gzip;
+this is bundle size, not measured runtime performance.
+
+Ponytail/Thermo-Nuclear self-review retained focused schema/decoder/collection/
+comparison/packet ownership and the shared safe writer. Fixed the writer's format
+allowlist and withheld cross-encoding ratios. No dependency, UI or workflow change,
+independent reviewer, pilot or automatic release-safety claim. Actual captured
+baseline/candidate fixtures and live setup screenshot were inspected. Chrome
+DevTools could not find system Chrome; bundled Playwright Chromium verified the
+live unchanged setup page at https://isuru-releaseproof.pages.dev instead.
+No deployment or npm publication occurred.
+
+PR12/17/18 heads remain unchanged with action_required/success/failure checks;
+prior necessity/compatibility blockers remain. Publication is still blocked by
+prior automatic approval review requiring direct owner approval to push
+`build/lab-viewer` and open its full implementation PR. No retry or bypass.
+Integration has been delayed since Nov27 (six elapsed calendar days); the Jan5
+2027 deadline is unchanged. No quota loss. Local daily units are complete,
+but the run remains blocked_other for integration, not a completed delivery day.
+
+Next: approved branch publication, exact-head Linux CI, protected merge and checked
+deploy. Independent local critical path: browser-safe screenshot verification/import,
+visible masks and accessible side-by-side/diff/overlay/zoom, then combined scenario
+evidence. Remaining v1 includes annotations/local persistence/JSON-Markdown export,
+independent safe CI/baseline integration and portfolio dogfood without sibling writes,
+packed CLI/publisher verification, security/a11y/performance hardening, missing human
+feedback and release gates. Final checkpoint SHA update remains local for the next
+meaningful commit; preserve it. Own writer lock is released on exit.

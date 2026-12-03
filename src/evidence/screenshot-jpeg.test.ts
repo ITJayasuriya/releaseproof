@@ -56,3 +56,25 @@ it("rejects malformed, truncated, unsupported and payload-bearing data without e
   corrupt[corrupt.indexOf(Buffer.from([0xff, 0xc0])) + 3] = 2;
   expect(() => readScreenshotJpeg(corrupt, dimensions)).toThrow(/frame/);
 });
+
+it("rejects progressive, multi-scan, non-RGB and late metadata encodings", () => {
+  const sof = bytes.indexOf(Buffer.from([0xff, 0xc0]));
+  const progressive = Buffer.from(bytes);
+  progressive[sof + 1] = 0xc2;
+  expect(() => readScreenshotJpeg(progressive, dimensions)).toThrow(/encoding/);
+  const cmyk = Buffer.from(bytes);
+  cmyk[sof + 9] = 4;
+  expect(() => readScreenshotJpeg(cmyk, dimensions)).toThrow(
+    /grayscale or RGB/,
+  );
+  for (const marker of [0xda, 0xe1, 0xe2, 0xc0]) {
+    const late = Buffer.concat([
+      bytes.subarray(0, -2),
+      Buffer.from([0xff, marker, 0, 2]),
+      bytes.subarray(-2),
+    ]);
+    expect(() => readScreenshotJpeg(late, dimensions)).toThrow(
+      /single baseline scan/,
+    );
+  }
+});

@@ -59,7 +59,7 @@ export function readScreenshotJpeg(
       marker !== undefined &&
       marker >= 0xc0 &&
       marker <= 0xcf &&
-      ![0xc4].includes(marker)
+      marker !== 0xc4
     )
       throw new Error("Unsupported JPEG frame encoding");
     offset += size;

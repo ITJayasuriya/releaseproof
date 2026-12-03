@@ -1,12 +1,12 @@
 # Screenshot evidence boundary (development)
 
-Implemented locally: a version-1 screenshot collection validator, bounded PNG
+Implemented locally: a version-1 screenshot collection validator, bounded PNG/JPEG
 loader, mask-aware comparison engine and portable screenshot CLI packets. Viewer
 import is not implemented yet; the current lab/axe formats still reject screenshots.
-JPEG remains required v1 work. This is not a complete visual-review workflow.
+This is not a complete visual-review workflow.
 
 A collection directory contains `screenshot-collection.json` and one declared
-PNG. See `fixtures/screenshot.ts` for a synthetic manifest factory and
+PNG or JPEG. See `fixtures/screenshot.ts` for a synthetic manifest factory and
 `schemas/screenshot-collection-v1.json` for its structural schema. Regenerate with
 `node scripts/export-screenshot-schema.mjs`. Runtime validation also checks unique
 mask IDs, mask bounds and the 16,000,000 pixel limit. The loader checks exact
@@ -17,12 +17,11 @@ Capture compatibility is intentionally pinned to Playwright 1.65.1, disabled
 animations, hidden caret, CSS pixel scale, explicit full-page setting and font
 fingerprint. Supply a controlled runner/browser version, viewport, locale, theme
 and settings fingerprint. A comparison with different scenario, environment,
-capture settings, dimensions or mask definitions returns `not_comparable`, with
+capture settings, dimensions, encoding or mask definitions returns `not_comparable`, with
 no changed ratio. Revision and collection timestamp are expected to differ.
 
 PNG support currently covers static, non-interlaced 8-bit RGB/RGBA, plus sRGB,
-gAMA and pHYs chunks. Palette/grayscale/16-bit/interlaced/animated PNG, JPEG and
-SVG are rejected. Input signature, chunk bounds/count, dimensions and exact
+gAMA and pHYs chunks. Palette/grayscale/16-bit/interlaced/animated PNG and SVG are rejected. Input signature, chunk bounds/count, dimensions and exact
 inflated scanline size are checked before pngjs decode; decoded dimensions and
 CRC checks remain enabled. No custom image decoder is implemented. Per-file
 limit is 20 MiB; manifest plus image share a 100 MiB cumulative reader budget.
@@ -41,9 +40,8 @@ Pixel differences describe raw decoded pixels, not perceptual equivalence or
 release safety. No calibrated visual acceptance threshold is claimed.
 
 Next: browser-safe validation, visible masks
-and accessible side-by-side/diff/zoom controls, JPEG limits, real capture fixtures
-and combined scenario evidence. Existing browser tests cover lab/axe journeys;
-only domain/filesystem integration tests currently cover screenshot logic.
+and accessible side-by-side/diff/zoom controls and combined scenario evidence.
+Browser integration also exercises captured pixels normalized to profile-free JPEG.
 
 ## Portable development packet
 
@@ -63,7 +61,7 @@ input/output must not overlap. Use stable input/output parents, as for lab packe
 `packet.json` is a strict `releaseproof-screenshots` schemaVersion 1 contract with
 adapterVersion 1 and hash references to baseline/candidate collection and image
 bytes. Raw manifests are `assets/<sha256>.json`; original images and the generated
-diff use `assets/<sha256>.png`. Files are deduplicated by content and extension.
+diff use `assets/<sha256>.png`; JPEG originals use `assets/<sha256>.jpeg`. Files are deduplicated by content and extension.
 No original path is used for packet output. The manifest records the derived diff
 hash, or null when comparison is unavailable. Comparison counts are recomputed,
 not accepted from serialized claims. Metadata, masks and reasons remain bound to
@@ -89,5 +87,30 @@ requires compatibility review of adapterVersion.
 
 The current React importer deliberately rejects this packet kind. Do not rename
 it to a lab/axe packet. Accessible side-by-side/diff/overlay/zoom, combined evidence,
-JPEG and an independent real-capture fixture remain required before v1. The new
+and an independent integration remain required before v1. The new
 packet tests use original MIT synthetic 4×4 images, not real visual audits.
+
+## JPEG compatibility and observed limits
+
+JPEG support uses installed jpeg-js 0.4.4: single-scan baseline, 8-bit grayscale/RGB,
+20 MiB/file, at most 16,000,000 pixels, dimensions no larger than 16,384 per axis,
+and a 256 MiB decoder-accounted allocation limit (not a whole-process RSS ceiling).
+Frame dimensions are checked against the manifest before decoding. Strict decode
+errors produce fixed messages. Progressive/multiple scans, CMYK, EXIF/APP1 and
+ICC/APP2 metadata are rejected. No profile stripping or orientation correction is
+performed. Original accepted bytes remain intact. Older development readers reject
+the new JPEG enum; existing PNG packets retain their version-1 interpretation.
+
+Direct Chromium and WebKit JPEG captures on this Mac both included unsupported
+color-profile metadata and were rejected during integration testing. Do not claim
+all Playwright JPEG output is supported. Prefer PNG capture. The browser regression
+uses actual synthetic-page PNG pixels, then explicitly encodes a profile-free JPEG
+with jpeg-js at quality 90; its settings fingerprint names that normalization.
+This is engineering evidence, not an independent app integration or visual audit.
+
+PNG/JPEG pairs return `not_comparable: encoding`. JPEG pairs require matching
+settings fingerprints including encoder/version and quality. These remain caller
+declarations, not inferred truth. Lossy compression can introduce differences;
+ratios are raw decoded-pixel observations, not proof of a UI regression. Future
+viewers must retain this metadata restriction or provide explicit color/orientation
+handling before broadening supported JPEG inputs.
