@@ -17,6 +17,8 @@ export function compareScreenshots(baseline: Evidence, candidate: Evidence) {
     left.image.height !== right.image.height
   )
     return { status: "not_comparable", reason: "dimensions" } as const;
+  if (left.image.format !== right.image.format)
+    return { status: "not_comparable", reason: "encoding" } as const;
   // Mask ordering is immaterial; IDs, reasons and exact geometry remain review evidence.
   const ordered = (masks: typeof left.masks) =>
     [...masks].sort((a, b) => a.id.localeCompare(b.id));

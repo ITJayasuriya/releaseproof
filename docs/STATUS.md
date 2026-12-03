@@ -656,3 +656,9 @@ binding. CLI roundtrip survives source deletion; tampering and format lies fail.
 165 tests and build pass. Initial integration test caught the writer's PNG-only
 allowlist; the shared allowlist now permits JPEG without relaxing safe names.
 Next: encoding mismatch state and actual browser JPEG capture verification.
+
+Mixed PNG/JPEG pairs retain portable raw evidence but return `not_comparable: encoding`
+without ratio/diff. This prevents lossy encoding artifacts from being presented as
+frontend changes. 27 affected comparison/packet tests passed. Matching JPEG quality
+still belongs in the declared environment settings fingerprint; bytes cannot prove
+identical capture settings. Next: actual Chromium/WebKit capture integration.

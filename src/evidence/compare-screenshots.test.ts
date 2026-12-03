@@ -51,26 +51,29 @@ it("counts overlapping exclusions once and withholds fully masked comparisons", 
     maskedPixels: 16,
   });
 });
-it.each(["scenario", "environment", "capture", "dimensions", "masks"] as const)(
-  "withholds a ratio on %s mismatch",
-  (field) => {
-    const before = evidence(),
-      after = evidence();
-    if (field === "scenario")
-      after.manifest.context.scenario.state = "different";
-    if (field === "environment")
-      after.manifest.context.environment.viewport.width = 8;
-    if (field === "capture")
-      after.manifest.context.capture.fontsFingerprint = "d".repeat(64);
-    if (field === "dimensions") after.manifest.image.height = 5;
-    if (field === "masks")
-      after.manifest.masks[0]!.reason = "changed exclusion";
-    expect(compareScreenshots(before, after)).toEqual({
-      status: "not_comparable",
-      reason: field,
-    });
-  },
-);
+it.each([
+  "scenario",
+  "environment",
+  "capture",
+  "dimensions",
+  "masks",
+  "encoding",
+] as const)("withholds a ratio on %s mismatch", (field) => {
+  const before = evidence(),
+    after = evidence();
+  if (field === "scenario") after.manifest.context.scenario.state = "different";
+  if (field === "environment")
+    after.manifest.context.environment.viewport.width = 8;
+  if (field === "capture")
+    after.manifest.context.capture.fontsFingerprint = "d".repeat(64);
+  if (field === "encoding") after.manifest.image.format = "jpeg";
+  if (field === "dimensions") after.manifest.image.height = 5;
+  if (field === "masks") after.manifest.masks[0]!.reason = "changed exclusion";
+  expect(compareScreenshots(before, after)).toEqual({
+    status: "not_comparable",
+    reason: field,
+  });
+});
 
 it("allows revision/time differences and equivalent mask ordering", () => {
   const before = evidence(),

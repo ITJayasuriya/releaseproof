@@ -242,3 +242,22 @@ it("rejects format lies rather than sniffing a different decoder", async () => {
   ).rejects.toThrow(/JPEG/);
   expect(await readdir(root)).toEqual(["baseline", "candidate"]);
 });
+
+it("preserves mixed-encoding evidence but withholds a misleading pixel ratio", async () => {
+  const original = PNG.sync.read(await readFile(join(candidate, "image.png")));
+  const bytes = jpeg.encode(original, 90).data;
+  await writeFile(join(candidate, "image.jpeg"), bytes);
+  await changeCandidate((m) => {
+    m.image.format = "jpeg";
+    m.image.path = "image.jpeg";
+    m.image.sha256 = hash(bytes);
+  });
+  const built = await buildScreenshotPacket(baseline, candidate, output);
+  expect(built.comparison).toEqual({
+    status: "not_comparable",
+    reason: "encoding",
+  });
+  const verified = await verifyScreenshotPacket(output);
+  expect(verified.comparison).toEqual(built.comparison);
+  expect(verified.packet.diffSha256).toBeNull();
+});
