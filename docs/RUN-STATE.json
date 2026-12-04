@@ -1,38 +1,90 @@
 {
   "schema_version": 1,
-  "local_date": "2026-11-26",
-  "state": "in_progress",
-  "planned_daily_goal": "Bounded local collection loader with report hash and provenance binding; atomic normalized packet output",
-  "commit_target": 3,
+  "local_date": "2026-12-04",
+  "state": "awaiting_ci",
+  "planned_daily_goal": "Browser-safe screenshot integrity verification and bounded local asset selection",
+  "commit_target": 4,
   "completed_unit_ids": [
-    "bounded-local-reader",
-    "collection-binding",
-    "lab-packet-cli"
+    "screenshot-portable-integrity",
+    "shared-cli-integrity",
+    "bounded-shared-selection",
+    "browser-screenshot-staging-integration"
   ],
-  "actual_commit_shas": ["67775bf", "cac7b4d"],
-  "branch": "build/collection-packets",
-  "open_pr": null,
-  "last_tested_sha": "5582a2dd0ed3774816e08fd18d10a8192b1b9fc6",
+  "actual_commit_shas": [
+    "bb2dbed8b6564965fc08ceca854d1d4e1fd9db27",
+    "7a6cbe8d792bde86395d09f7f59a0f257fa2bdf5",
+    "098c971ce9f60efdec543c1cf7fd5a013610138a",
+    "6513eb9dc22c69255bd71c2f1227ea4ddfb46d11"
+  ],
+  "branch": "build/lab-viewer",
+  "open_pr": "https://github.com/ITJayasuriya/releaseproof/pull/19",
+  "last_tested_sha": "dad4f76222b9371e318222ac721137d077099e97",
   "actual_test_results": [
     "npm run check passed",
-    "67 tests passed including real Node CLI subprocess integration",
-    "npm run build passed",
-    "Local Chromium/WebKit setup+axe: 2 passed (retried with sandbox port permission)"
+    "178 unit/filesystem/subprocess tests passed",
+    "npm run build passed; entry JS103.47kB gzip (not runtime performance)",
+    "24 Chromium/WebKit tests passed after approved localhost/browser sandbox retry; PNG/JPEG staging exercised real browser Files offline",
+    "Local Firefox, Linux CI, manual AT and large-workload performance unrun",
+    "Live Chromium text/screenshot inspected: unchanged setup marker; no deployment",
+    "PR19 initial Linux run47363449147: check/178 tests/build passed, 34/36 browsers passed; two Firefox1572 axe crashes documented upstream43967. Test locator correction pushed; no rules/engines skipped.",
+    "Stable tooling: check/178 tests/build/audit zero passed; local26/26 at2workers, after25/26 four-worker run and successful focused timeout rerun. Linux47373895502 initial38/39, one Firefox import timeout; single failed-job retry pending."
   ],
-  "next_action": "Commit reviewed lab packet CLI and documentation; push PR, require Linux quality CI before merge",
-  "dirty_files": [
-    "README.md",
-    "package.json",
-    "src/evidence/collection.ts",
-    "src/evidence/compare.ts",
-    "src/evidence/packet.ts",
-    "src/evidence/packet.test.ts",
-    "src/cli/main.ts",
-    "fixtures/collections",
-    "docs/COLLECTIONS.md",
-    "docs/STATUS.md",
-    "docs/RUN-STATE.json"
-  ],
+  "next_action": "dad4f76: local26/26 passes at2 workers; Linux38/39 (Firefox axe import timeout before analysis; prior crash/regression tests passed). One unchanged-head failed-job rerun requested; no further blind retries if repeated. Exact-head green required before merge/deploy.",
+  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": null,
-  "updated_at": "2026-11-26T16:37:38.324252+00:00"
+  "updated_at": "2026-12-04T16:18:26.734228+00:00",
+  "previous_day": {
+    "local_date": "2026-12-03",
+    "commit_target": 4,
+    "actual_commit_shas": [
+      "bb2f5beb443a52e4027304778bf10834c0c82c99",
+      "bfc4881eda3e7cf69156f9c9552f6f3a804e1619",
+      "5e6246bf7962c5d36ec6073f51344c4c9654a0c1",
+      "3f202baf545dd15ff2a3dfd2c1fc9fd090fc0b2b"
+    ],
+    "planned_daily_goal": "Bounded JPEG screenshot input and portable packet verification"
+  },
+  "pr_triage": [
+    {
+      "number": 12,
+      "head": "7c5a0a36736c73be6edeaf9571735d3e8fe6c7af",
+      "state": "open",
+      "ci": "action_required",
+      "run_id": 45014582165,
+      "decision": "hold: no implementation; false M1 claim and conditional error assertions"
+    },
+    {
+      "number": 16,
+      "state": "closed",
+      "decision": "superseded by PR18, not merged"
+    },
+    {
+      "number": 17,
+      "head": "68494a6c22a108191f2800a14e9fe702bc46a0e9",
+      "state": "open",
+      "ci": "success",
+      "run_id": 46270734201,
+      "decision": "defer: patch reviewed; unused dependency, no delivery blocker or current required behavior"
+    },
+    {
+      "number": 18,
+      "head": "9df3e4cda3453dc245954531398ea9ffb9c82176",
+      "state": "open",
+      "ci": "failure",
+      "run_id": 46270858843,
+      "decision": "hold: npm ci failed; proposed TypeScript7 incompatible with typescript-eslint peer <6.1.0"
+    }
+  ],
+  "recovery_triage": {
+    "at": "2026-12-04T14:54:55.323641+00:00",
+    "head": "6513eb9dc22c69255bd71c2f1227ea4ddfb46d11",
+    "result": "Four daily local units reconciled; PR12/17/18 unchanged, checks action_required/success/failure. No necessary merge-ready PR. Publication rejection retained; no retry, new code, tests, commits or deployment."
+  },
+  "integration_commits": [
+    "b7014215413ced84dc81a44acec5cc1c08c04a42",
+    "598dfdef3af1e860f485832d1422dce992189333",
+    "ab0c3f3278cd105a2e4736cadbc1221bbfe249c2",
+    "2253e2f10b7b40d7368c5bfc5ab4b9fce39dbf14",
+    "dad4f76222b9371e318222ac721137d077099e97"
+  ]
 }

@@ -1,0 +1,54 @@
+{
+  "testEngine": {
+    "name": "axe-core",
+    "version": "4.14.1"
+  },
+  "timestamp": "2026-11-28T00:00:00.000Z",
+  "violations": [
+    {
+      "id": "button-name",
+      "impact": "critical",
+      "description": "Buttons need accessible names",
+      "help": "Name the button",
+      "nodes": [
+        {
+          "target": ["#submit"]
+        }
+      ]
+    },
+    {
+      "id": "image-alt",
+      "impact": "critical",
+      "description": "Images need alternative text",
+      "help": "Add appropriate alternative text",
+      "nodes": [
+        {
+          "target": ["#changed"]
+        }
+      ]
+    }
+  ],
+  "incomplete": [
+    {
+      "id": "color-contrast",
+      "impact": "critical",
+      "description": "Text contrast needs manual review",
+      "help": "Inspect the text and background colors",
+      "nodes": [
+        {
+          "target": ["#manual"]
+        }
+      ]
+    }
+  ],
+  "passes": [],
+  "inapplicable": [
+    {
+      "id": "label",
+      "impact": "critical",
+      "description": "Form controls need labels",
+      "help": "Associate a label with the control",
+      "nodes": []
+    }
+  ]
+}

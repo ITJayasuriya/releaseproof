@@ -102,7 +102,7 @@ it("rejects invalid inputs without partial output and surfaces a bounded CLI err
     throw new Error("Expected nonzero CLI exit");
   } catch (error) {
     expect(error).toMatchObject({
-      code: 1,
+      code: 2,
       stderr: "ReleaseProof: Malformed JSON evidence\n",
     });
   }
@@ -120,9 +120,9 @@ it("rejects overlapping paths and concurrent cooperating writers", async () => {
 it("rejects invalid CLI flags without creating output", async () => {
   await expect(
     exec(process.execPath, [cli, "build", "--unknown", "x"]),
-  ).rejects.toMatchObject({ code: 1 });
+  ).rejects.toMatchObject({ code: 2 });
   await expect(exec(process.execPath, [cli, "build"])).rejects.toMatchObject({
-    code: 1,
+    code: 2,
   });
   expect(await readdir(root)).toEqual([]);
 });

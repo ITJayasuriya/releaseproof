@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "kind": "releaseproof-axe",
+  "adapterVersion": 1,
+  "evidence": {
+    "lighthouse": "unsupported",
+    "screenshots": "unsupported"
+  },
+  "baseline": {
+    "context": {
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "scenario": {
+        "id": "home",
+        "routeLabel": "/",
+        "state": "synthetic-ready"
+      },
+      "environment": {
+        "browser": "Chromium",
+        "browserVersion": "synthetic-not-measured",
+        "runner": "synthetic-fixture",
+        "viewport": {
+          "width": 1280,
+          "height": 720,
+          "deviceScaleFactor": 1
+        },
+        "locale": "en",
+        "theme": "light",
+        "toolVersion": "4.14.1",
+        "settingsFingerprint": "synthetic-v1"
+      },
+      "scopeFingerprint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    "collectionSha256": "41c4ed50eb0024e6d06942bc769963c48eeb926f25973c41d0911f0249b89386",
+    "reportSha256": "4fe122ff33a7066ab22b519310bb781287ac70db4b08779c2ffd3046ac4bfa2a",
+    "provenance": "caller_declared_hash_bound"
+  },
+  "candidate": {
+    "context": {
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "scenario": {
+        "id": "home",
+        "routeLabel": "/",
+        "state": "synthetic-ready"
+      },
+      "environment": {
+        "browser": "Chromium",
+        "browserVersion": "synthetic-not-measured",
+        "runner": "synthetic-fixture",
+        "viewport": {
+          "width": 1280,
+          "height": 720,
+          "deviceScaleFactor": 1
+        },
+        "locale": "en",
+        "theme": "light",
+        "toolVersion": "4.14.1",
+        "settingsFingerprint": "synthetic-v1"
+      },
+      "scopeFingerprint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    "collectionSha256": "0e49c116888b4837ccadf0ca4035c0d6298f4ac560cab782e973622d1be41012",
+    "reportSha256": "85baac233e171ce00ba43229042adb5ddaeb3840e11c2cb5d57746c563bedeee",
+    "provenance": "caller_declared_hash_bound"
+  }
+}

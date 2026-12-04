@@ -25,3 +25,10 @@ Read [implementation plan](docs/IMPLEMENTATION.md), [engineering standards](docs
 See [CONTRIBUTING.md](CONTRIBUTING.md). Report defects with synthetic data only.
 
 [Live setup page](https://isuru-releaseproof.pages.dev) · [Delivery board](https://github.com/users/ITJayasuriya/projects/2) · [Setup results](docs/SETUP-RESULT.md)
+
+The static [lab viewer alpha](docs/VIEWER.md) now opens a synthetic example or a
+local CLI packet, verifies raw evidence and exposes metric/raw sample comparisons.
+The [axe viewer](docs/AXE.md) supports local finding lifecycle inspection.
+[Screenshot packets](docs/SCREENSHOTS.md) now build through the development CLI,
+but screenshot viewing, combined evidence, annotations and release packaging remain
+unfinished.

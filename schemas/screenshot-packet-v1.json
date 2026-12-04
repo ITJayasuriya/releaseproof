@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": { "type": "number", "const": 1 },
+    "kind": { "type": "string", "const": "releaseproof-screenshots" },
+    "adapterVersion": { "type": "number", "const": 1 },
+    "provenance": { "type": "string", "const": "caller_declared_hash_bound" },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "lighthouse": { "type": "string", "const": "unsupported" },
+        "axe": { "type": "string", "const": "unsupported" }
+      },
+      "required": ["lighthouse", "axe"],
+      "additionalProperties": false
+    },
+    "baseline": {
+      "type": "object",
+      "properties": {
+        "collectionSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "imageSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      },
+      "required": ["collectionSha256", "imageSha256"],
+      "additionalProperties": false
+    },
+    "candidate": {
+      "type": "object",
+      "properties": {
+        "collectionSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "imageSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      },
+      "required": ["collectionSha256", "imageSha256"],
+      "additionalProperties": false
+    },
+    "diffSha256": {
+      "anyOf": [
+        { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        { "type": "null" }
+      ]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "kind",
+    "adapterVersion",
+    "provenance",
+    "evidence",
+    "baseline",
+    "candidate",
+    "diffSha256"
+  ],
+  "additionalProperties": false
+}

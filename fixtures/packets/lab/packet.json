@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "kind": "releaseproof-lab",
+  "adapterVersion": 1,
+  "evidence": {
+    "axe": "unsupported",
+    "screenshots": "unsupported"
+  },
+  "baseline": {
+    "run": {
+      "schemaVersion": 1,
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "scenario": {
+        "id": "home",
+        "routeLabel": "/",
+        "state": "synthetic-ready"
+      },
+      "environment": {
+        "browser": "Chromium",
+        "browserVersion": "synthetic-not-measured",
+        "runner": "synthetic-fixture",
+        "viewport": {
+          "width": 1280,
+          "height": 720,
+          "deviceScaleFactor": 1
+        },
+        "locale": "en",
+        "theme": "light",
+        "toolVersion": "13.6.0",
+        "settingsFingerprint": "synthetic-v1"
+      },
+      "samples": [
+        {
+          "sourceId": "synthetic-1",
+          "collectedAt": "2026-11-26T00:00:00Z",
+          "metrics": {
+            "lcp": 1250,
+            "cls": 0.1,
+            "tbt": 0
+          }
+        },
+        {
+          "sourceId": "synthetic-2",
+          "collectedAt": "2026-11-26T00:01:00Z",
+          "metrics": {
+            "lcp": 1260,
+            "cls": 0.1,
+            "tbt": 0
+          }
+        },
+        {
+          "sourceId": "synthetic-3",
+          "collectedAt": "2026-11-26T00:02:00Z",
+          "metrics": {
+            "lcp": 1270,
+            "cls": 0.1,
+            "tbt": 0
+          }
+        },
+        {
+          "sourceId": "synthetic-4",
+          "collectedAt": "2026-11-26T00:03:00Z",
+          "metrics": {
+            "lcp": 1280,
+            "cls": 0.1,
+            "tbt": 0
+          }
+        },
+        {
+          "sourceId": "synthetic-5",
+          "collectedAt": "2026-11-26T00:04:00Z",
+          "metrics": {
+            "lcp": 1290,
+            "cls": 0.1,
+            "tbt": 0
+          }
+        }
+      ]
+    },
+    "collectionSha256": "acf088ac73aed1c46a240e84cb357eb1a6e50fdce9ccdde81c83150e7cafc6e5",
+    "provenance": "caller_declared_hash_bound",
+    "reports": [
+      {
+        "sourceId": "synthetic-1",
+        "sha256": "21b6b7fc685ad5c53cf8a2afa7956a4c11a4e476538f874ddd5657844094bad9",
+        "unavailable": {}
+      },
+      {
+        "sourceId": "synthetic-2",
+        "sha256": "36cd445c76e6b2f555d15c8c577f618ea02982b4a244fe0b50dbb5b0ac202b42",
+        "unavailable": {}
+      },
+      {
+        "sourceId": "synthetic-3",
+        "sha256": "bcf46d4eca9e6d11326955d9ef30fce0866a1d798155a99090edebc44466e7e8",
+        "unavailable": {}
+      },
+      {
+        "sourceId": "synthetic-4",
+        "sha256": "26d90502db0de89fac16d94c17b0ec791b9311f03dc6451d4bd3bd068ee05983",
+        "unavailable": {}
+      },
+      {
+        "sourceId": "synthetic-5",
+        "sha256": "9f39878dfffbb405607c3e9e5103fde19c15b8583d857d9c8b4fa54a8504f6b5",
+        "unavailable": {}
+      }
+    ]
+  },
+  "candidate": {
+    "run": {
+      "schemaVersion": 1,
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "scenario": {
+        "id": "home",
+        "routeLabel": "/",
+        "state": "synthetic-ready"
+      },
+      "environment": {
+        "browser": "Chromium",
+        "browserVersion": "synthetic-not-measured",
+        "runner": "synthetic-fixture",
+        "viewport": {
+          "width": 1280,
+          "height": 720,
+          "deviceScaleFactor": 1
+        },
+        "locale": "en",
+        "theme": "light",
+        "toolVersion": "13.6.0",
+        "settingsFingerprint": "synthetic-v1"
+      },
+      "samples": [
+        {
+          "sourceId": "synthetic-1",
+          "collectedAt": "2026-11-26T00:00:00Z",
+          "metrics": {
+            "lcp": 1500,
+            "cls": 0.1,
+            "tbt": 0
+          }
+        },
+        {
+          "sourceId": "synthetic-2",
+          "collectedAt": "2026-11-26T00:01:00Z",
+          "metrics": {
+            "lcp": 1510,
+            "cls": 0.1,
+            "tbt": 0
+          }
+        },
+        {
+          "sourceId": "synthetic-3",
+          "collectedAt": "2026-11-26T00:02:00Z",
+          "metrics": {
+            "lcp": 1520,
+            "cls": 0.1,
+            "tbt": 0
+          }
+        },
+        {
+          "sourceId": "synthetic-4",
+          "collectedAt": "2026-11-26T00:03:00Z",
+          "metrics": {
+            "lcp": 1530,
+            "cls": 0.1,
+            "tbt": 0
+          }
+        },
+        {
+          "sourceId": "synthetic-5",
+          "collectedAt": "2026-11-26T00:04:00Z",
+          "metrics": {
+            "lcp": 1540,
+            "cls": 0.1,
+            "tbt": 0
+          }
+        }
+      ]
+    },
+    "collectionSha256": "118d060768132d582ddae039d155d3c07a4421744b38037123d5caf2c36847b3",
+    "provenance": "caller_declared_hash_bound",
+    "reports": [
+      {
+        "sourceId": "synthetic-1",
+        "sha256": "a1e221344c40320ac8d7cfb35dd54fc3a1e678c4a9cd9cafb035f30b2190b708",
+        "unavailable": {}
+      },
+      {
+        "sourceId": "synthetic-2",
+        "sha256": "af8089763636e44259d9ac8b730f3fbaabf9de07c2f3971ad6a0e1dfce76fa04",
+        "unavailable": {}
+      },
+      {
+        "sourceId": "synthetic-3",
+        "sha256": "8e9714b8d29a031683588f5e77a9b5caf7e6e45601e20ae5e42da3ec56c723bd",
+        "unavailable": {}
+      },
+      {
+        "sourceId": "synthetic-4",
+        "sha256": "ead419768ce037ecf97bd11d61944e4108ebf3a123a09b2f2e71baef361185d2",
+        "unavailable": {}
+      },
+      {
+        "sourceId": "synthetic-5",
+        "sha256": "001c1fabafa2e7e801d5c38c5157f6bf0672ba1389782b14f271bb24edf706ae",
+        "unavailable": {}
+      }
+    ]
+  }
+}

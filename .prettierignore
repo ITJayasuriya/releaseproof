@@ -3,3 +3,7 @@ dist
 coverage
 playwright-report
 test-results
+
+# Generated hash-bound bytes must not be reformatted.
+fixtures/packets/lab
+fixtures/packets/axe
