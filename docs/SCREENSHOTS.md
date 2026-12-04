@@ -114,3 +114,27 @@ declarations, not inferred truth. Lossy compression can introduce differences;
 ratios are raw decoded-pixel observations, not proof of a UI regression. Future
 viewers must retain this metadata restriction or provide explicit color/orientation
 handling before broadening supported JPEG inputs.
+
+## Browser import boundary (development)
+
+`src/viewer/import-screenshot-assets.ts` stages local `File` selections through
+browser-native SHA-256 and the same strict packet/collection contracts used by
+Node. It accepts only `packet.json` and generated `.json`, `.png`, `.jpeg` names;
+original manifest paths are never opened. It enforces 203 selected files,
+20 MiB/file and 100 MiB/selection, rejects duplicate names, and checks cancellation
+before/after file reads and before returning. Repeated referenced assets are
+hashed once. Cancel cannot interrupt an in-flight digest or synchronous parse.
+
+This API returns `pixelVerification: "unverified"`, raw bytes and declared
+provenance, without a comparison or changed ratio. Even hash-correct bytes can be
+malformed images or a substituted diff. Do not render these bytes or treat them
+as decoded evidence. The production picker continues to reject screenshot packets
+until bounded browser pixel validation and accessible inspection are complete.
+The Node verifier additionally decodes originals and recomputes exact diff bytes.
+
+Chromium/WebKit integration builds PNG and profile-free JPEG packets, removes
+original input directories, imports real browser `File` objects offline, checks
+revision/hash identity, rejects altered assets and checks cancellation. This tests
+the development boundary via Vite; it does not demonstrate a production screenshot
+viewer, native picker screenshots, image decoding in the browser or large-packet
+responsiveness. Existing lab/axe production import remains JSON-only.

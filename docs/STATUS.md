@@ -1,6 +1,6 @@
 # Status
 
-3 December 2026 — lab/axe viewers and PNG/JPEG screenshot CLI packets implemented locally.
+4 December 2026 — lab/axe viewers, PNG/JPEG CLI packets and browser asset staging implemented locally.
 Publication remains blocked; alpha integration and v1 unfinished.
 
 ## Delivered
@@ -735,3 +735,32 @@ per-file/aggregate bytes, duplicate names, missing files, changed sizes and
 cancellation are checked without opening original collection paths. Check and
 178 tests pass. The user-facing importer still rejects screenshot packets pending
 pixel verification and accessible inspection; no partial green result is exposed.
+
+### 4 December — tested local handoff
+
+Four coherent units delivered: portable integrity (`bb2dbed`), shared CLI verifier
+(`7a6cbe8`), bounded file reader (`098c971`), and real-browser staging integration
+(this commit). Check, 178 unit/filesystem/subprocess tests, build and 24 local
+Chromium/WebKit tests passed. Initial browser invocation stopped before tests at
+localhost EPERM; approved retry passed. Entry JS103.47 kB gzip is bundle evidence,
+not runtime performance. Local Firefox, Linux CI, manual AT and large-workload
+performance remain unrun. No new dependencies, workflow changes or UI changes.
+
+Ponytail/Thermo-Nuclear self-review removed duplicated Node integrity orchestration
+and kept filesystem/decoding outside the browser graph. Explicit unverified pixel
+state prevents byte-integrity checks masquerading as visual correctness. No
+independent review or human feedback claimed. Staging API remains outside the
+production UI until pixel validation and accessible inspection are complete.
+
+No push/PR retry, merge, deployment or npm publication. Earlier automatic approval
+review requires direct owner approval to push build/lab-viewer and open its full
+implementation PR. Integration delay since Nov27 is seven elapsed calendar days;
+Jan5 deadline unchanged, no quota loss. V1 remains incomplete: browser visual
+inspection/masks, combined scenarios, local reviews/persistence/JSON-Markdown
+exports, independent safe CI/baseline integration and dogfood, packed CLI/trusted
+publisher, security/performance/accessibility hardening, feedback/release gates.
+Next: approved branch publication/LinuxCI/merge/deploy; independently continue
+bounded browser pixel verification and accessible screenshot workflow.
+
+Live bundled Chromium text and full-page screenshot inspected: unchanged setup
+marker at https://isuru-releaseproof.pages.dev. No product deployment claimed.
