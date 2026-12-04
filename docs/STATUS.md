@@ -835,3 +835,9 @@ No browser preference, test skip, suppressed rule or product workaround added.
 Complete locator correction passed check and all24 local Chromium/WebKit
 journeys. Structural table/row selectors explicitly retain visible-only semantics
 from the original role locators. Linux exact-head verification remains required.
+
+Linux run47372025355 confirmed the structural selectors let both Firefox axe
+scans pass; crashes moved to post-scan re-import/React updates. Run full axe scans
+last, after offline re-import and restoring the same expanded evidence/filter
+state. Both keyboard/offline interactions and full scans remain tested in all
+engines; no product or browser settings changed. Required CI rerun follows.

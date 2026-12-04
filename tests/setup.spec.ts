@@ -52,7 +52,6 @@ test("real CLI packet imports, exposes raw evidence and clears without persisten
   await page.keyboard.press("Enter");
   await expect(page.locator("table:visible")).toBeVisible();
   await expect(page.locator("tr:visible")).toHaveCount(11);
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.screenshot({
     path: testInfo.outputPath("summary-desktop.png"),
     fullPage: true,
@@ -75,6 +74,11 @@ test("real CLI packet imports, exposes raw evidence and clears without persisten
   await expect(page.getByText("No packet loaded.")).toBeVisible();
   await page.locator("#packet-files").setInputFiles(files);
   await expect(page.getByText("Packet verified. Summary ready.")).toBeVisible();
+  await page.getByText("Inspect raw samples for LCP", { exact: true }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("tr:visible")).toHaveCount(11);
+  // Scan last: Firefox1572 also crashes when React updates nodes read by axe.
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
 test("rejects malformed or tampered packets and recovers", async ({ page }) => {
   await page.goto("/");

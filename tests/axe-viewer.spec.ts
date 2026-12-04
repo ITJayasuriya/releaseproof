@@ -113,7 +113,6 @@ test("axe CLI observations support keyboard inspection, filters, offline import 
     }),
   ).toHaveCount(2);
   await expect(page.locator(".finding img")).toHaveCount(0);
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.screenshot({
     path: info.outputPath("axe-desktop.png"),
     fullPage: true,
@@ -139,6 +138,16 @@ test("axe CLI observations support keyboard inspection, filters, offline import 
     .click();
   await page.locator("#packet-directory").setInputFiles(out);
   await expect(page.getByText("4 observations shown")).toBeVisible();
+  await page.locator("#finding-lifecycle").selectOption("persistent");
+  await disclosure.focus();
+  await page.keyboard.press("Enter");
+  await expect(
+    page.getByText('<img src=x onerror="window.importExecuted=true">', {
+      exact: true,
+    }),
+  ).toHaveCount(2);
+  // Scan last: Firefox1572 also crashes when React updates nodes read by axe.
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
 test("scope mismatch withholds lifecycle claims and a rejected packet can recover", async ({
   page,

@@ -18,7 +18,7 @@
   ],
   "branch": "build/lab-viewer",
   "open_pr": "https://github.com/ITJayasuriya/releaseproof/pull/19",
-  "last_tested_sha": "598dfdef3af1e860f485832d1422dce992189333",
+  "last_tested_sha": "ab0c3f3278cd105a2e4736cadbc1221bbfe249c2",
   "actual_test_results": [
     "npm run check passed",
     "178 unit/filesystem/subprocess tests passed",
@@ -28,10 +28,10 @@
     "Live Chromium text/screenshot inspected: unchanged setup marker; no deployment",
     "PR19 initial Linux run47363449147: check/178 tests/build passed, 34/36 browsers passed; two Firefox1572 axe crashes documented upstream43967. Test locator correction pushed; no rules/engines skipped."
   ],
-  "next_action": "PR19 revised head598dfde: await exact-head Linux quality after targeted Firefox test-locator correction; recheck current head then protected squash merge, checked revision-stamped deploy/live verification.",
+  "next_action": "PR19 ab0c3f3: await required Linux CI for complete ARIA-locator isolation; check/178 tests/build previously green, latest check/24 local browser journeys green, no product/dependency change. Recheck head and merge/deploy only after all required checks pass.",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": null,
-  "updated_at": "2026-12-04T16:01:25.855047+00:00",
+  "updated_at": "2026-12-04T16:05:28.173033+00:00",
   "previous_day": {
     "local_date": "2026-12-03",
     "commit_target": 4,
@@ -81,6 +81,7 @@
   },
   "integration_commits": [
     "b7014215413ced84dc81a44acec5cc1c08c04a42",
-    "598dfdef3af1e860f485832d1422dce992189333"
+    "598dfdef3af1e860f485832d1422dce992189333",
+    "ab0c3f3278cd105a2e4736cadbc1221bbfe249c2"
   ]
 }
