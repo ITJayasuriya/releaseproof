@@ -728,3 +728,10 @@ duplicate asset/cache/hash orchestration. It still decodes originals and
 recomputes exact diff bytes; forged diffs remain rejected. 18 packet regressions
 passed. One existing assertion now expects the earlier, clearer reference-mismatch
 error. Next: bounded screenshot file selection.
+
+Shared local file selection preserves the existing lab/axe JSON-only allowlist
+and adds explicit PNG/JPEG extension support for screenshot staging. Count,
+per-file/aggregate bytes, duplicate names, missing files, changed sizes and
+cancellation are checked without opening original collection paths. Check and
+178 tests pass. The user-facing importer still rejects screenshot packets pending
+pixel verification and accessible inspection; no partial green result is exposed.
