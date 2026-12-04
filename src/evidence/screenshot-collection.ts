@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { localByteReader } from "./local-files.ts";
-import { parseJson } from "./json.ts";
-import { screenshotCollectionSchema } from "./screenshot-schema.ts";
+import { parseScreenshotCollection } from "./screenshot-manifest.ts";
+export { parseScreenshotCollection } from "./screenshot-manifest.ts";
 import { readScreenshotJpeg } from "./screenshot-jpeg.ts";
 import { readScreenshotPng } from "./screenshot-image.ts";
 
@@ -11,21 +11,6 @@ export async function loadScreenshotCollection(directory: string) {
   const manifest = parseScreenshotCollection(collectionBytes);
   const bytes = await read(manifest.image.path);
   return decodeScreenshotCollection(collectionBytes, bytes);
-}
-
-export function parseScreenshotCollection(collectionBytes: Uint8Array) {
-  const parsed = screenshotCollectionSchema.safeParse(
-    parseJson(collectionBytes),
-  );
-  if (!parsed.success)
-    throw new Error("Unsupported screenshot collection manifest");
-  const manifest = parsed.data;
-  if (
-    manifest.context.environment.toolVersion !==
-    manifest.context.capture.toolVersion
-  )
-    throw new Error("Screenshot tool version differs from environment");
-  return manifest;
 }
 
 export function decodeScreenshotCollection(

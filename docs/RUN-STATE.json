@@ -1,44 +1,32 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-03",
-  "state": "blocked_other",
-  "planned_daily_goal": "Bounded JPEG screenshot input and portable packet verification",
+  "local_date": "2026-12-04",
+  "state": "in_progress",
+  "planned_daily_goal": "Browser-safe screenshot integrity verification and bounded local asset selection",
   "commit_target": 4,
-  "completed_unit_ids": [
-    "bounded-jpeg-decoder",
-    "jpeg-portable-packet",
-    "encoding-mismatch-state",
-    "browser-jpeg-integration-and-compatibility"
-  ],
-  "actual_commit_shas": [
-    "bb2f5beb443a52e4027304778bf10834c0c82c99",
-    "bfc4881eda3e7cf69156f9c9552f6f3a804e1619",
-    "5e6246bf7962c5d36ec6073f51344c4c9654a0c1"
-  ],
+  "completed_unit_ids": ["screenshot-portable-integrity"],
+  "actual_commit_shas": [],
   "branch": "build/lab-viewer",
   "open_pr": null,
-  "last_tested_sha": "9bef9d7531df49effaa101abde44f1c1ff433329",
+  "last_tested_sha": "3f202baf545dd15ff2a3dfd2c1fc9fd090fc0b2b",
   "actual_test_results": [
-    "npm run check passed",
-    "168 unit/filesystem/subprocess tests passed",
-    "npm run build passed; entry JS unchanged 103.44 kB gzip",
-    "20 Chromium/WebKit journeys passed after approved sandbox retry; JPEG fixture explicitly normalizes actual PNG capture pixels",
-    "Direct Chromium/WebKit JPEG capture ICC metadata rejected and documented",
-    "Live bundled Chromium unchanged setup page screenshot inspected; no deployment",
-    "Local Firefox, Linux CI, manual AT and large-workload performance unrun"
+    "13 focused screenshot integrity/collection tests passed",
+    "TypeScript passed"
   ],
-  "next_action": "Direct owner approval for existing branch push/full-scope PR; exact-head Linux CI, protected merge and checked deploy. Next local: browser-safe screenshot import and accessible mask/side-by-side/diff inspection, combined evidence.",
-  "dirty_files": ["docs/RUN-STATE.json"],
+  "next_action": "Commit tested integrity boundary then reuse it in Node pixel verifier",
+  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Prior auto-review rejection of branch push/PR remains binding pending direct owner approval; not retried or bypassed",
-  "updated_at": "2026-12-03T04:56:33.273680+00:00",
+  "updated_at": "2026-12-04T01:10:41.981692+00:00",
   "previous_day": {
-    "local_date": "2026-12-02",
-    "commit_target": 2,
+    "local_date": "2026-12-03",
+    "commit_target": 4,
     "actual_commit_shas": [
-      "372c2b57eedfbbd591a35abf7e32d8a9384d63d4",
-      "9bef9d7531df49effaa101abde44f1c1ff433329"
+      "bb2f5beb443a52e4027304778bf10834c0c82c99",
+      "bfc4881eda3e7cf69156f9c9552f6f3a804e1619",
+      "5e6246bf7962c5d36ec6073f51344c4c9654a0c1",
+      "3f202baf545dd15ff2a3dfd2c1fc9fd090fc0b2b"
     ],
-    "planned_daily_goal": "Portable screenshot packet and CLI with bounded assets and provenance"
+    "planned_daily_goal": "Bounded JPEG screenshot input and portable packet verification"
   },
   "pr_triage": [
     {
@@ -72,7 +60,7 @@
     }
   ],
   "recovery_triage": {
-    "checked_at": "2026-12-02T16:16:40.915356+00:00",
-    "result": "Both Dec2 local units already committed; PR12/17/18 heads and exact-head runs unchanged (action_required/success/failure). No necessary merge-ready PR. No duplicate implementation, target reroll, tests, commits or deployment. Prior publication approval blocker retained. GitHub connector used after sandbox gh network failure."
+    "checked_at": "2026-12-03T15:50:35.797070+00:00",
+    "result": "Dec3 recovery: actual HEAD 3f202baf545dd15ff2a3dfd2c1fc9fd090fc0b2b and four recorded commits reconciled; open PR12/17/18 heads unchanged, exact-head CI action_required/success/failure. No necessary merge-ready PR; daily local goal already complete. Existing publication approval blocker retained; no retry, new implementation, tests, commits or deployment."
   }
 }

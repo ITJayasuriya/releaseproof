@@ -701,3 +701,24 @@ independent safe CI/baseline integration and portfolio dogfood without sibling w
 packed CLI/publisher verification, security/a11y/performance hardening, missing human
 feedback and release gates. Final checkpoint SHA update remains local for the next
 meaningful commit; preserve it. Own writer lock is released on exit.
+
+## 3 December — recovery triage
+
+2026-12-03T15:50:35.797070+00:00 — Dec3 recovery: actual HEAD 3f202baf545dd15ff2a3dfd2c1fc9fd090fc0b2b and four recorded commits reconciled; open PR12/17/18 heads unchanged, exact-head CI action_required/success/failure. No necessary merge-ready PR; daily local goal already complete. Existing publication approval blocker retained; no retry, new implementation, tests, commits or deployment.
+Prior check/168 tests/build/20 Chromium-WebKit passes are historical, not rerun.
+Retained target four and blocked_other state; v1 and January 5 deadline unchanged.
+Checkpoint/status edits remain for the next meaningful commit. Own lock released.
+
+## 4 December — browser-safe screenshot boundary
+
+Daily target retained: four. Portable screenshot asset verification now validates
+packet/collection contracts, hash references, generated asset names and byte
+budgets with browser APIs. It explicitly returns pixelVerification=unverified;
+valid hashes alone cannot validate image contents or a generated diff. The shared
+manifest parser preserves capture-version checks. 13 focused tests and TypeScript
+passed. Next: reuse this boundary in the Node pixel verifier and bounded local
+selection, then browser integration. No UI or deployment changed.
+
+Open PR12/17/18 heads and exact-head checks remain unchanged: action_required,
+success, failure. Prior review holds remain; no necessary ready PR. Publication
+still needs direct owner approval after the earlier auto-review rejection.
