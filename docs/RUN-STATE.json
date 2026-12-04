@@ -17,8 +17,8 @@
     "6513eb9dc22c69255bd71c2f1227ea4ddfb46d11"
   ],
   "branch": "build/lab-viewer",
-  "open_pr": null,
-  "last_tested_sha": "6513eb9dc22c69255bd71c2f1227ea4ddfb46d11",
+  "open_pr": "https://github.com/ITJayasuriya/releaseproof/pull/19",
+  "last_tested_sha": "b7014215413ced84dc81a44acec5cc1c08c04a42",
   "actual_test_results": [
     "npm run check passed",
     "178 unit/filesystem/subprocess tests passed",
@@ -27,10 +27,10 @@
     "Local Firefox, Linux CI, manual AT and large-workload performance unrun",
     "Live Chromium text/screenshot inspected: unchanged setup marker; no deployment"
   ],
-  "next_action": "Owner directly approved publication. Review full branch, commit approval/checkpoint, push existing branch and open full-scope PR; exact-head Linux CI/protected merge/deploy.",
+  "next_action": "PR19 b701421 Linux CI failed two Firefox axe scans (34/36 browser passes). Investigate documented Firefox1572 ARIA reflection crash; verify supported Playwright1.65.2 patch and rerun full required CI without skips.",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": null,
-  "updated_at": "2026-12-04T15:17:08.256410+00:00",
+  "updated_at": "2026-12-04T15:32:34.470177+00:00",
   "previous_day": {
     "local_date": "2026-12-03",
     "commit_target": 4,

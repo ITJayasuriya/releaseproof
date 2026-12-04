@@ -41,7 +41,11 @@ test("real CLI packet imports, exposes raw evidence and clears without persisten
   context,
 }, testInfo) => {
   await page.goto("/");
-  await page.getByLabel("Packet files").setInputFiles(files);
+  // shortcut: Firefox1572 crashes on getByLabel plus axe; restore label locators after upstream #43967 ships.
+  await expect(page.locator('label[for="packet-files"]')).toHaveText(
+    "Packet files (maximum 100 MiB)",
+  );
+  await page.locator("#packet-files").setInputFiles(files);
   await expect(
     page.getByRole("heading", { name: "Review the evidence", exact: true }),
   ).toBeFocused();
@@ -68,7 +72,7 @@ test("real CLI packet imports, exposes raw evidence and clears without persisten
   await context.setOffline(true);
   await page.getByRole("button", { name: "Clear packet" }).click();
   await expect(page.getByText("No packet loaded.")).toBeVisible();
-  await page.getByLabel("Packet files").setInputFiles(files);
+  await page.locator("#packet-files").setInputFiles(files);
   await expect(page.getByText("Packet verified. Summary ready.")).toBeVisible();
 });
 test("rejects malformed or tampered packets and recovers", async ({ page }) => {

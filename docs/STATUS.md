@@ -802,3 +802,25 @@ tests, npm run build and 24 local Chromium/WebKit journeys. The initial browser
 attempt could not bind localhost in the sandbox; approved retry passed. Desktop
 Chromium axe and mobile WebKit lab screenshots inspected; no blocking layout
 finding. Local Firefox/manual AT/large-workload performance remain unrun.
+
+PR19 https://github.com/ITJayasuriya/releaseproof/pull/19 is open at
+b7014215413ced84dc81a44acec5cc1c08c04a42. Push succeeded after direct owner
+approval. Exact-head Linux CI pending; no merge or deployment yet. Codex and
+codex-automation labels are unavailable in this repository.
+
+### Firefox CI regression correction at the test boundary
+
+Initial PR19 quality run47363449147 passed check/178 tests/build but failed
+2/36 browser journeys: Firefox1572 crashed during axe after getByLabel.
+[Upstream regression43967](https://github.com/microsoft/playwright/issues/43967)
+documents this cross-world ARIA reflection crash. Current stable1.65.2 release
+notes list advisory fixes, not the Firefox patch; no prerelease or browser override
+was introduced. In the two axe-scanned journeys only, use existing field IDs and
+assert the visible associated label. Keep every axe rule, engine, keyboard, focus,
+offline, screenshot and error assertion; other journeys still use label locators.
+This avoids the documented harness trigger without modifying product semantics.
+Rerun exact-head full Linux CI; no red check is waived.
+
+Correction validation: check/178 tests/build/24 local Chromium-WebKit journeys
+passed. Review confirms only locator selection changed, with associated-label
+assertions retained and all behavior/axe assertions enabled. Full Linux CI pending.

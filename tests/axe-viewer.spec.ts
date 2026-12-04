@@ -86,16 +86,23 @@ test("axe CLI observations support keyboard inspection, filters, offline import 
 }, info) => {
   const out = await packet("observations");
   await page.goto("/");
-  await page.getByLabel("Packet directory", { exact: true }).setInputFiles(out);
+  // shortcut: Firefox1572 crashes on getByLabel plus axe; restore label locators after upstream #43967 ships.
+  await expect(page.locator('label[for="packet-directory"]')).toHaveText(
+    "Packet directory",
+  );
+  await page.locator("#packet-directory").setInputFiles(out);
   await expect(
     page.getByRole("heading", { name: "Review the evidence", exact: true }),
   ).toBeFocused();
   await expect(page.getByText("4 observations shown")).toBeVisible();
   await expect(page.locator(".finding")).toHaveCount(4);
-  await page.getByLabel("Observation lifecycle").selectOption("unknown");
+  await expect(page.locator('label[for="finding-lifecycle"]')).toHaveText(
+    "Observation lifecycle",
+  );
+  await page.locator("#finding-lifecycle").selectOption("unknown");
   await expect(page.locator(".finding")).toHaveCount(1);
   await expect(page.getByText("A node needs manual review.")).toBeVisible();
-  await page.getByLabel("Observation lifecycle").selectOption("persistent");
+  await page.locator("#finding-lifecycle").selectOption("persistent");
   const disclosure = page.getByText(
     "Inspect baseline and candidate observation",
     { exact: true },
@@ -124,12 +131,12 @@ test("axe CLI observations support keyboard inspection, filters, offline import 
     fullPage: true,
   });
   for (const value of ["newly_observed", "resolved_observation"]) {
-    await page.getByLabel("Observation lifecycle").selectOption(value);
+    await page.locator("#finding-lifecycle").selectOption(value);
     await expect(page.locator(".finding")).toHaveCount(1);
   }
   await context.setOffline(true);
   await page.getByRole("button", { name: "Clear packet" }).click();
-  await page.getByLabel("Packet directory", { exact: true }).setInputFiles(out);
+  await page.locator("#packet-directory").setInputFiles(out);
   await expect(page.getByText("4 observations shown")).toBeVisible();
 });
 test("scope mismatch withholds lifecycle claims and a rejected packet can recover", async ({
