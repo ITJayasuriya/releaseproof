@@ -13,7 +13,8 @@ mask IDs, mask bounds and the 16,000,000 pixel limit. The loader checks exact
 SHA-256 bytes, declared/decoded dimensions and matching declared tool versions.
 Hashes bind caller declarations to bytes; they do not authenticate the capture.
 
-Capture compatibility is intentionally pinned to Playwright 1.65.1, disabled
+Capture compatibility accepts exactly Playwright 1.65.1 and the tested
+1.64.1, disabled
 animations, hidden caret, CSS pixel scale, explicit full-page setting and font
 fingerprint. Supply a controlled runner/browser version, viewport, locale, theme
 and settings fingerprint. A comparison with different scenario, environment,

@@ -3,6 +3,7 @@ import { mkdir, writeFile, rm } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
 import jpeg from "jpeg-js";
+import { readFileSync } from "node:fs";
 import { PNG } from "pngjs";
 import { screenshotManifest } from "../fixtures/screenshot";
 import {
@@ -37,6 +38,17 @@ test("browser pixels normalized to profile-free JPEG preserve portable masked co
     // Explicit normalization: preserve captured pixels, encode without platform ICC metadata.
     const bytes = jpeg.encode(PNG.sync.read(pixels), 90).data;
     const manifest = screenshotManifest();
+    const { version } = JSON.parse(
+      readFileSync(
+        new URL(
+          "../node_modules/@playwright/test/package.json",
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+    );
+    manifest.context.capture.toolVersion = version;
+    manifest.context.environment.toolVersion = version;
     manifest.context.revision = String(index + 1).repeat(40);
     manifest.context.environment = {
       ...manifest.context.environment,

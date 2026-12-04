@@ -15,7 +15,7 @@ export const screenshotCollectionSchema = z
       environment: labRunSchema.shape.environment,
       capture: z.strictObject({
         tool: z.literal("playwright"),
-        toolVersion: z.literal("1.65.1"),
+        toolVersion: z.enum(["1.65.1", "1.64.1"]),
         fontsFingerprint: sha256Schema,
         animations: z.literal("disabled"),
         caret: z.literal("hide"),

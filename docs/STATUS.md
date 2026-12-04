@@ -841,3 +841,36 @@ scans pass; crashes moved to post-scan re-import/React updates. Run full axe sca
 last, after offline re-import and restoring the same expanded evidence/filter
 state. Both keyboard/offline interactions and full scans remain tested in all
 engines; no product or browser settings changed. Required CI rerun follows.
+
+### Final integration correction: known-good stable browser, original journeys
+
+The harness workarounds were insufficient and are removed. Original tests are
+restored byte-for-byte from b701421. The attempted official1.66 prerelease passed
+26 Chromium/WebKit tests but failed TypeScript compatibility with axe's stable
+playwright-core peer; it is not retained, cast around or forced. Pin stable
+@playwright/test1.64.1, the last good release identified by upstream43967, with
+matching browser binaries and a focused main-world ARIA reflection followed by
+accessible-name lookup/click regression. No test skips, rule exclusions, browser
+preferences or executable overrides. Move to a newer stable fixed release after
+that regression passes. Upstream:
+https://github.com/microsoft/playwright/issues/43967 and
+https://github.com/microsoft/playwright/issues/44135.
+
+Screenshot contracts accept exactly1.64.1 and the original1.65.1; real-browser
+captures record the actual package version in capture/environment metadata.
+Cross-version evidence remains non-comparable.
+
+Dependency review found existing cross-spawn critical Windows argument injection
+and Wrangler/ws high denial-of-service advisories. Update cross-spawn to7.1.0
+within existing ranges and Wrangler to4.171.0 (Node>=22.12 compatible with Node24).
+No force or peer overrides. Fresh complete validation and audit are required.
+Sources: https://github.com/advisories/GHSA-ghv9-86vm-4v8m and
+https://github.com/advisories/GHSA-37g9-w4hg-h9qr.
+
+Aligned axe's direct playwright-core peer at1.64.1; npm ls confirms a single
+compatible Page type/binary lineage. Check/178 unit-filesystem-subprocess tests/
+build and26 local Chromium-WebKit journeys passed on stable1.64.1, including the
+new upstream regression. npm install audit reports zero vulnerabilities.
+Ponytail/Thermo-Nuclear self-review retained original tests, direct version pins
+and exact capture compatibility; no casts/wrappers or special browser settings.
+Linux exact-head39-journey verification remains required before merge.
