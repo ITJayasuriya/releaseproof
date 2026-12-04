@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "local_date": "2026-12-04",
-  "state": "in_progress",
+  "state": "awaiting_ci",
   "planned_daily_goal": "Browser-safe screenshot integrity verification and bounded local asset selection",
   "commit_target": 4,
   "completed_unit_ids": [
@@ -18,19 +18,20 @@
   ],
   "branch": "build/lab-viewer",
   "open_pr": "https://github.com/ITJayasuriya/releaseproof/pull/19",
-  "last_tested_sha": "b7014215413ced84dc81a44acec5cc1c08c04a42",
+  "last_tested_sha": "598dfdef3af1e860f485832d1422dce992189333",
   "actual_test_results": [
     "npm run check passed",
     "178 unit/filesystem/subprocess tests passed",
     "npm run build passed; entry JS103.47kB gzip (not runtime performance)",
     "24 Chromium/WebKit tests passed after approved localhost/browser sandbox retry; PNG/JPEG staging exercised real browser Files offline",
     "Local Firefox, Linux CI, manual AT and large-workload performance unrun",
-    "Live Chromium text/screenshot inspected: unchanged setup marker; no deployment"
+    "Live Chromium text/screenshot inspected: unchanged setup marker; no deployment",
+    "PR19 initial Linux run47363449147: check/178 tests/build passed, 34/36 browsers passed; two Firefox1572 axe crashes documented upstream43967. Test locator correction pushed; no rules/engines skipped."
   ],
-  "next_action": "PR19 b701421 Linux CI failed two Firefox axe scans (34/36 browser passes). Investigate documented Firefox1572 ARIA reflection crash; verify supported Playwright1.65.2 patch and rerun full required CI without skips.",
+  "next_action": "PR19 revised head598dfde: await exact-head Linux quality after targeted Firefox test-locator correction; recheck current head then protected squash merge, checked revision-stamped deploy/live verification.",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": null,
-  "updated_at": "2026-12-04T15:32:34.470177+00:00",
+  "updated_at": "2026-12-04T16:01:25.855047+00:00",
   "previous_day": {
     "local_date": "2026-12-03",
     "commit_target": 4,
@@ -77,5 +78,9 @@
     "at": "2026-12-04T14:54:55.323641+00:00",
     "head": "6513eb9dc22c69255bd71c2f1227ea4ddfb46d11",
     "result": "Four daily local units reconciled; PR12/17/18 unchanged, checks action_required/success/failure. No necessary merge-ready PR. Publication rejection retained; no retry, new code, tests, commits or deployment."
-  }
+  },
+  "integration_commits": [
+    "b7014215413ced84dc81a44acec5cc1c08c04a42",
+    "598dfdef3af1e860f485832d1422dce992189333"
+  ]
 }

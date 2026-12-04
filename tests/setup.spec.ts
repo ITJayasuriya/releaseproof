@@ -41,19 +41,17 @@ test("real CLI packet imports, exposes raw evidence and clears without persisten
   context,
 }, testInfo) => {
   await page.goto("/");
-  // shortcut: Firefox1572 crashes on getByLabel plus axe; restore label locators after upstream #43967 ships.
+  // shortcut: Firefox1572 crashes on ARIA locators plus axe; restore semantic locators after upstream #43967 ships.
   await expect(page.locator('label[for="packet-files"]')).toHaveText(
     "Packet files (maximum 100 MiB)",
   );
   await page.locator("#packet-files").setInputFiles(files);
-  await expect(
-    page.getByRole("heading", { name: "Review the evidence", exact: true }),
-  ).toBeFocused();
+  await expect(page.locator("h1")).toBeFocused();
   await expect(page.getByText("Packet verified. Summary ready.")).toBeVisible();
   await page.getByText("Inspect raw samples for LCP", { exact: true }).focus();
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("table")).toBeVisible();
-  await expect(page.getByRole("row")).toHaveCount(11);
+  await expect(page.locator("table:visible")).toBeVisible();
+  await expect(page.locator("tr:visible")).toHaveCount(11);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.screenshot({
     path: testInfo.outputPath("summary-desktop.png"),
@@ -70,7 +68,10 @@ test("real CLI packet imports, exposes raw evidence and clears without persisten
     fullPage: true,
   });
   await context.setOffline(true);
-  await page.getByRole("button", { name: "Clear packet" }).click();
+  await page
+    .locator("button")
+    .filter({ hasText: /^Clear packet$/ })
+    .click();
   await expect(page.getByText("No packet loaded.")).toBeVisible();
   await page.locator("#packet-files").setInputFiles(files);
   await expect(page.getByText("Packet verified. Summary ready.")).toBeVisible();

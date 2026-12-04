@@ -824,3 +824,14 @@ Rerun exact-head full Linux CI; no red check is waived.
 Correction validation: check/178 tests/build/24 local Chromium-WebKit journeys
 passed. Review confirms only locator selection changed, with associated-label
 assertions retained and all behavior/axe assertions enabled. Full Linux CI pending.
+
+Linux run47371262848 still failed the same two Firefox axe scans (34/36 passed).
+The first harness correction was insufficient: upstream43967 also identifies role
+name lookups, not only getByLabel. The two axe-scanned journeys now use structural
+selectors throughout, preserving focus/table counts/label text/keyboard/filter/
+offline/axe assertions. Semantic locators remain exercised in separate journeys.
+No browser preference, test skip, suppressed rule or product workaround added.
+
+Complete locator correction passed check and all24 local Chromium/WebKit
+journeys. Structural table/row selectors explicitly retain visible-only semantics
+from the original role locators. Linux exact-head verification remains required.
