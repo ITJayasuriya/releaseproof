@@ -874,3 +874,21 @@ new upstream regression. npm install audit reports zero vulnerabilities.
 Ponytail/Thermo-Nuclear self-review retained original tests, direct version pins
 and exact capture compatibility; no casts/wrappers or special browser settings.
 Linux exact-head39-journey verification remains required before merge.
+
+Correction to the preceding local26-pass record: final local run completed
+25/26 with a WebKit insufficient-sample import timeout. Focused unchanged retry
+passed in698ms; complete2-worker rerun in progress. No failing assertion waived.
+PR19 exact head dad4f76222b9371e318222ac721137d077099e97 is in Linux CI.
+
+All26 local journeys passed at2workers. Linux47373895502 initial attempt passed
+38/39, including ARIA regression and formerly crashing lab journey. One Firefox
+axe import timed out before analysis; one unchanged-head failed-job rerun requested
+to distinguish transient failure. No blind retry loop; repeated failure requires
+diagnosis. Merge/deploy remain gated on exact-head quality success.
+
+Stable-tooling Linux retry again passed38/39; the remaining30-second timeout
+moved from Firefox initial import to WebKit offline re-import after axe and two
+screenshots. Both include CLI generation, scan, focus/filters and repeated import
+in one test. Give only those two heavy journeys a bounded60-second budget; all
+assertions, engine coverage and assertion deadlines remain unchanged. No automatic
+retries added. Fresh CI is required, and a repeat failure needs diagnostics.

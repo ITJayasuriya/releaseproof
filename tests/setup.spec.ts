@@ -40,6 +40,8 @@ test("real CLI packet imports, exposes raw evidence and clears without persisten
   page,
   context,
 }, testInfo) => {
+  // CLI, full axe, two screenshots and offline re-import share one bounded test budget.
+  test.setTimeout(60_000);
   await page.goto("/");
   await page.getByLabel("Packet files").setInputFiles(files);
   await expect(

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "local_date": "2026-12-04",
-  "state": "in_progress",
+  "state": "awaiting_ci",
   "planned_daily_goal": "Browser-safe screenshot integrity verification and bounded local asset selection",
   "commit_target": 4,
   "completed_unit_ids": [
@@ -18,7 +18,7 @@
   ],
   "branch": "build/lab-viewer",
   "open_pr": "https://github.com/ITJayasuriya/releaseproof/pull/19",
-  "last_tested_sha": "2253e2f10b7b40d7368c5bfc5ab4b9fce39dbf14",
+  "last_tested_sha": "dad4f76222b9371e318222ac721137d077099e97",
   "actual_test_results": [
     "npm run check passed",
     "178 unit/filesystem/subprocess tests passed",
@@ -26,12 +26,13 @@
     "24 Chromium/WebKit tests passed after approved localhost/browser sandbox retry; PNG/JPEG staging exercised real browser Files offline",
     "Local Firefox, Linux CI, manual AT and large-workload performance unrun",
     "Live Chromium text/screenshot inspected: unchanged setup marker; no deployment",
-    "PR19 initial Linux run47363449147: check/178 tests/build passed, 34/36 browsers passed; two Firefox1572 axe crashes documented upstream43967. Test locator correction pushed; no rules/engines skipped."
+    "PR19 initial Linux run47363449147: check/178 tests/build passed, 34/36 browsers passed; two Firefox1572 axe crashes documented upstream43967. Test locator correction pushed; no rules/engines skipped.",
+    "Stable tooling: check/178 tests/build/audit zero passed; local26/26 at2workers, after25/26 four-worker run and successful focused timeout rerun. Linux47373895502 initial38/39, one Firefox import timeout; single failed-job retry pending."
   ],
-  "next_action": "Validate known-good stable Playwright1.64.1 matching browsers and original journeys plus ARIA regression; prerelease rejected for axe type-peer incompatibility. Review security-fixed lockfile, audit, full local/Linux CI, then protected merge/deploy.",
+  "next_action": "dad4f76: local26/26 passes at2 workers; Linux38/39 (Firefox axe import timeout before analysis; prior crash/regression tests passed). One unchanged-head failed-job rerun requested; no further blind retries if repeated. Exact-head green required before merge/deploy.",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": null,
-  "updated_at": "2026-12-04T16:14:01.344487+00:00",
+  "updated_at": "2026-12-04T16:18:26.734228+00:00",
   "previous_day": {
     "local_date": "2026-12-03",
     "commit_target": 4,
@@ -83,6 +84,7 @@
     "b7014215413ced84dc81a44acec5cc1c08c04a42",
     "598dfdef3af1e860f485832d1422dce992189333",
     "ab0c3f3278cd105a2e4736cadbc1221bbfe249c2",
-    "2253e2f10b7b40d7368c5bfc5ab4b9fce39dbf14"
+    "2253e2f10b7b40d7368c5bfc5ab4b9fce39dbf14",
+    "dad4f76222b9371e318222ac721137d077099e97"
   ]
 }

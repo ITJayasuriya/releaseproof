@@ -84,6 +84,8 @@ test("axe CLI observations support keyboard inspection, filters, offline import 
   page,
   context,
 }, info) => {
+  // CLI, full axe, two screenshots and offline re-import share one bounded test budget.
+  test.setTimeout(60_000);
   const out = await packet("observations");
   await page.goto("/");
   await page.getByLabel("Packet directory", { exact: true }).setInputFiles(out);
