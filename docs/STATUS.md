@@ -764,3 +764,41 @@ bounded browser pixel verification and accessible screenshot workflow.
 
 Live bundled Chromium text and full-page screenshot inspected: unchanged setup
 marker at https://isuru-releaseproof.pages.dev. No product deployment claimed.
+
+## 4 December — recovery triage
+
+2026-12-04T14:54:55.323641+00:00 — Reconciled HEAD 6513eb9dc22c69255bd71c2f1227ea4ddfb46d11 and all four recorded
+implementation commits; retained target four. Open PR12/17/18 have unchanged
+heads and exact-head CI action_required/success/failure. Existing review holds
+remain; no necessary merge-ready PR. No new code, tests, commits, deployment or
+publication retry. Earlier check/178 tests/build/24 Chromium-WebKit passes are
+historical, not rerun. State remains blocked_other pending direct owner approval
+for branch push/full-scope PR after prior automatic approval review rejection.
+Next independent feature remains bounded browser pixel verification and accessible
+screenshot inspection. Integration delayed since Nov27; Jan5 deadline unchanged,
+v1 incomplete. Checkpoint/status preserved for next meaningful commit. Own lock
+released on exit.
+
+## 4 December — owner-approved integration
+
+The owner directly confirmed publication approval in this chat. The previous
+automatic approval review blocker is resolved. Existing build/lab-viewer will be
+pushed as one full-scope PR, followed by exact-head required Linux CI, normal
+protected squash merge and revision-stamped deployment if all checks pass.
+Daily implementation target remains four; integration documentation is separate.
+
+Full-branch self-review revisited raw/hash/normalization boundaries, local file
+selection, atomic output, bounded PNG/JPEG decoding and conservative axe matching.
+No dependency lockfile or workflow change; no imported HTML/plugin execution.
+Focused modules remain below 1,000 lines. Existing day-seven audit and subsequent
+regressions cover structural remedies; no additional blocking finding identified.
+The existing UI retains provenance/raw tables, explicit uncertainty, keyboard focus
+and local-only import. No independent approval or full v1 claim is made.
+
+Next: finish local validation, publish PR and verify exact-head Linux quality CI.
+
+Integration validation passed: npm run check, 178 unit/filesystem/subprocess
+tests, npm run build and 24 local Chromium/WebKit journeys. The initial browser
+attempt could not bind localhost in the sandbox; approved retry passed. Desktop
+Chromium axe and mobile WebKit lab screenshots inspected; no blocking layout
+finding. Local Firefox/manual AT/large-workload performance remain unrun.
