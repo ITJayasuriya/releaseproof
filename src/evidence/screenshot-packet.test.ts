@@ -146,7 +146,9 @@ it("rejects manifest/image reference disagreement even with valid asset hashes",
   const packet = JSON.parse(await readFile(path, "utf8"));
   packet.baseline.imageSha256 = packet.candidate.imageSha256;
   await writeFile(path, JSON.stringify(packet));
-  await expect(verifyScreenshotPacket(output)).rejects.toThrow("SHA-256");
+  await expect(verifyScreenshotPacket(output)).rejects.toThrow(
+    "image reference differs",
+  );
 });
 it("preserves existing output and rejects overlapping output", async () => {
   await mkdir(output);

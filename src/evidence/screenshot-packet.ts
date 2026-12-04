@@ -3,13 +3,12 @@ import { PNG } from "pngjs";
 import {
   loadScreenshotCollection,
   decodeScreenshotCollection,
-  parseScreenshotCollection,
 } from "./screenshot-collection.ts";
 import { screenshotPacketSchema } from "./screenshot-packet-schema.ts";
 import { compareScreenshots } from "./compare-screenshots.ts";
 import { packetOutput, writePacket } from "./write-packet.ts";
 import { localByteReader } from "./local-files.ts";
-import { parseJson } from "./json.ts";
+import { verifyScreenshotAssets } from "./verify-screenshot-assets.ts";
 
 const hash = (bytes: Uint8Array | string) =>
   createHash("sha256").update(bytes).digest("hex");
@@ -75,31 +74,17 @@ export async function buildScreenshotPacket(
 export async function verifyScreenshotPacket(directory: string) {
   const read = await localByteReader(directory);
   const bytes = await read("packet.json");
-  const packet = screenshotPacketSchema.parse(parseJson(bytes));
-  const cache = new Map<string, Buffer>();
-  async function asset(sha256: string, extension: "json" | "png" | "jpeg") {
-    const name = `assets/${sha256}.${extension}`;
-    const cached = cache.get(name);
-    if (cached) return cached;
-    const value = await read(name);
-    if (hash(value) !== sha256)
-      throw new Error("Screenshot packet asset SHA-256 mismatch");
-    cache.set(name, value);
-    return value;
-  }
-  async function side(reference: typeof packet.baseline) {
-    const collectionBytes = await asset(reference.collectionSha256, "json");
-    const manifest = parseScreenshotCollection(collectionBytes);
-    return decodeScreenshotCollection(
-      collectionBytes,
-      await asset(reference.imageSha256, manifest.image.format),
+  const verified = await verifyScreenshotAssets(bytes, read);
+  const { packet } = verified;
+  const decode = (side: typeof verified.baseline) =>
+    decodeScreenshotCollection(
+      Buffer.from(side.collectionBytes),
+      Buffer.from(side.bytes),
     );
-  }
-  const baseline = await side(packet.baseline);
-  const candidate = await side(packet.candidate);
+  const baseline = decode(verified.baseline);
+  const candidate = decode(verified.candidate);
   const { comparison, diff } = renderedComparison(baseline, candidate);
   if ((diff ? hash(diff) : null) !== packet.diffSha256)
     throw new Error("Screenshot packet diff differs from raw comparison");
-  if (packet.diffSha256) await asset(packet.diffSha256, "png");
   return { packet, packetId: hash(bytes), comparison };
 }

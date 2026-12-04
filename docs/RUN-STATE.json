@@ -4,19 +4,23 @@
   "state": "in_progress",
   "planned_daily_goal": "Browser-safe screenshot integrity verification and bounded local asset selection",
   "commit_target": 4,
-  "completed_unit_ids": ["screenshot-portable-integrity"],
-  "actual_commit_shas": [],
+  "completed_unit_ids": [
+    "screenshot-portable-integrity",
+    "shared-cli-integrity"
+  ],
+  "actual_commit_shas": ["bb2dbed8b6564965fc08ceca854d1d4e1fd9db27"],
   "branch": "build/lab-viewer",
   "open_pr": null,
   "last_tested_sha": "3f202baf545dd15ff2a3dfd2c1fc9fd090fc0b2b",
   "actual_test_results": [
     "13 focused screenshot integrity/collection tests passed",
-    "TypeScript passed"
+    "TypeScript passed",
+    "18 screenshot packet tests passed after clearer reference error assertion; pixel recomputation retained"
   ],
-  "next_action": "Commit tested integrity boundary then reuse it in Node pixel verifier",
+  "next_action": "Commit shared Node integrity integration; implement bounded browser file selector",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Prior auto-review rejection of branch push/PR remains binding pending direct owner approval; not retried or bypassed",
-  "updated_at": "2026-12-04T01:10:41.981692+00:00",
+  "updated_at": "2026-12-04T01:11:15.341133+00:00",
   "previous_day": {
     "local_date": "2026-12-03",
     "commit_target": 4,

@@ -722,3 +722,9 @@ selection, then browser integration. No UI or deployment changed.
 Open PR12/17/18 heads and exact-head checks remain unchanged: action_required,
 success, failure. Prior review holds remain; no necessary ready PR. Publication
 still needs direct owner approval after the earlier auto-review rejection.
+
+The Node pixel verifier now uses the same portable integrity boundary, removing
+duplicate asset/cache/hash orchestration. It still decodes originals and
+recomputes exact diff bytes; forged diffs remain rejected. 18 packet regressions
+passed. One existing assertion now expects the earlier, clearer reference-mismatch
+error. Next: bounded screenshot file selection.
